@@ -1,0 +1,16 @@
+# Date reale: nu intră niciodată în repository
+date/
+*.docx
+*.doc
+cazuri*.json
+
+# Secrete și mediu local
+.env
+.env.*
+!.env.example
+
+# Dependențe și rezultate de build
+node_modules/
+.next/
+dist/
+coverage/
