@@ -3492,6 +3492,20 @@ span.linie-bara > span > span {
   font-size: 14px;
 }
 
+/* Numele din credite care duc la pagina autorului: subliniate discret, ca să se vadă că sunt legături. */
+.prez-subsol a,
+.despre-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.prez-subsol a:hover,
+.despre-credit a:hover {
+  text-decoration-color: currentColor;
+}
+
 .prez-subsol strong {
   color: var(--ink2);
   font-weight: 500;

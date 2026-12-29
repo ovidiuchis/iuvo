@@ -100,7 +100,9 @@ export default async function Despre() {
       <footer className="despre-final">
         <p className="despre-slogan">{SLOGAN}.</p>
         <p className="despre-credit">
-          Gândit și făcut de <strong>Ovidiu Chis</strong> și <strong>Andrei Busui</strong>.
+          Gândit și făcut de <a href="https://www.ovidiuchis.ro/" target="_blank" rel="noopener noreferrer">
+            <strong>Ovidiu Chis</strong>
+          </a> și <strong>Andrei Busui</strong>.
         </p>
       </footer>
     </article>

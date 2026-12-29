@@ -161,6 +161,10 @@ begin
   assert not has_table_privilege('iuvo_app', 'migrari_aplicate', 'select')
      and not has_table_privilege('iuvo_auth', 'migrari_aplicate', 'select'),
     'rolurile aplicației nu trebuie să vadă evidența migrărilor';
+  assert not has_table_privilege('iuvo_app', 'limite_cereri', 'select, insert, update, delete'),
+    'contoarele de cereri sunt doar ale rolului de autentificare';
+  assert has_table_privilege('iuvo_auth', 'audit_log', 'insert') and not has_table_privilege('iuvo_auth', 'audit_log', 'select'),
+    'rolul de autentificare scrie în jurnal, dar nu îl citește';
 end $$;
 
 rollback;

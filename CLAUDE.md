@@ -20,7 +20,7 @@ Citește întâi, în ordine: `docs/PRODUCT.md`, `docs/SPEC.md`, `docs/TEMPLATE-
 - Next.js (App Router) cu TypeScript.
 - PostgreSQL pe Neon, regiune UE. Schema din `db/schema.sql` e sursa adevărului; migrările ulterioare se adaugă ca fișiere SQL numerotate în `db/migrari/`.
 - Autentificare cu o bibliotecă existentă, cu utilizatorii ținuți în tabelul `utilizatori` și aprobare manuală de către superadmin. Propunere: Better Auth. Verifică în documentația ei curentă cum se mapează pe un tabel existent; dacă nu se potrivește, adaptează tabelul printr-o migrare, păstrând coloanele `rol` și `stare`.
-- Găzduire: nedecisă (Vercel sau Cloudflare). Nu folosi funcții legate de un singur furnizor fără să întrebi.
+- Găzduire: Vercel, funcții în regiunea `fra1`, lângă baza Neon; domeniul `iuvo.ro`, cu DNS pe Cloudflare. Pașii de lansare și deciziile rămase sunt în `docs/LANSARE.md`. Nu adăuga pachete sau funcții legate de furnizor fără să întrebi.
 
 Dacă o alegere de mai sus se dovedește nepotrivită, oprește-te și explică de ce, în loc să o ocolești.
 
@@ -71,6 +71,7 @@ Sunt două baze, în proiecte Neon separate: `.env.local` duce la baza cu date r
 - `src/lib/text-rezultat.ts`: funcții pure pentru textul rezultatului (text de pornire din șablon, `corpFinal` = ce devine `text_final`, `textDeCopiat` = titlu + rând liber + `text_final`, opririle pentru Tab, citirea dimensiunilor). Se importă și în client, ca browserul și serverul să calculeze la fel.
 - `src/app/(app)/redactare` (pornire, `[id]` = ciorna; un rezultat încheiat trimite la `/istoric/[id]`, `actiuni.ts`) și `src/app/(app)/sesiune`. Componente: `PornireRezultat`, `CampPacient`, `EditorRezultat` (antet, date, salvare automată, panoul din dreapta), `EditorText` (câmpul de text cu stratul desenat peste el), `FormularSesiune`, `CardSesiune`.
 - `src/lib/copiere.ts`: setările de copiere (fonturi, mărimi, spațieri) și `htmlDeCopiat`, funcție pură care face HTML-ul pus în clipboard; se importă și în client. `src/lib/setari-copiere.ts`: citirea și salvarea lor în `setari_user`. `src/components/copiere.ts`: `copiazaRezultatul`, singurul loc care scrie un rezultat în clipboard (text simplu și, dacă e ales un font, HTML). Pagina e `src/app/(app)/setari`, cu `SetariCopiere`.
+- `src/lib/jurnal.ts`: jurnalul de acces (`audit_log`): `noteaza` în tranzacția acțiunii, `noteazaAcces` pentru deschideri și copieri; doar id-uri, iar o scriere eșuată nu oprește acțiunea. Evenimentele de autentificare și limitarea încercărilor (tabelul `limite_cereri`) sunt în `src/lib/auth.ts`, pe conexiunea `iuvo_auth`.
 - `src/lib/erori.ts`: `EroareValidare` (mesaj în română, de arătat utilizatorului) și recunoașterea încălcărilor de unicitate.
 - `src/lib/test-utilitare.ts`: `mediuDeTest()` pentru testele de integrare: conturi `@test.invalid` cu o serie proprie, șterse la final împreună cu tot ce au creat. Când apare un tabel nou de date, se adaugă în lista `TABELE`.
 - `src/app/(app)/nomenclatoare` și `src/app/(app)/sabloane`: paginile și acțiunile de server (`actiuni.ts`); formularele sunt componente de client din `src/components` care apelează acțiunile direct, ca să nu se golească câmpurile după trimitere.

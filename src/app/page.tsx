@@ -7,12 +7,18 @@ const DESCRIERE =
   'Unealta de lucru a medicului radiolog: scrii rezultatul din șabloanele tale, îl copiezi în sistemul spitalului, apoi adaugi revizia medicului coordonator și vezi ce s-a schimbat.';
 
 // Singura pagină care are voie în motoarele de căutare; restul rămân cu „noindex” din layout-ul rădăcină.
+// Adresa publică, pentru legăturile absolute din metadate. Local rămâne cea din BETTER_AUTH_URL.
+const ADRESA = process.env.NEXT_PUBLIC_ADRESA_SITE ?? (process.env.NODE_ENV === 'production' ? 'https://iuvo.ro' : (process.env.BETTER_AUTH_URL ?? 'http://localhost:3000'));
+
 export const metadata: Metadata = {
+  metadataBase: new URL(ADRESA),
+  alternates: { canonical: '/' },
   title: 'Iuvo · Rezultate radiologice scrise din șabloanele tale',
   description: DESCRIERE,
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
+    url: '/',
     locale: 'ro_RO',
     siteName: 'Iuvo',
     title: 'Iuvo · Rezultate radiologice scrise din șabloanele tale',
