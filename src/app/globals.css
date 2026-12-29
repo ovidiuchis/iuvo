@@ -1,0 +1,3750 @@
+/* „Gri prin natură, electric prin design” (docs/DESIGN.md).
+   Griuri neutre și un singur accent, albastru electric. Culorile se folosesc doar prin variabile. */
+
+:root,
+[data-tema='intunecat'] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --sheet: #171717;
+  --panel: #111111;
+  --ink: #ededed;
+  --ink2: #a3a3a3;
+  --mute: #8a8a8a;
+  --line: #2a2a2a;
+  --acc: #2454ff;
+  --acchover: #1d43d8;
+  --accink: #ffffff;
+  --acctext: #8fa6ff;
+  --tint: #161d3d;
+  --focus: #5c7cff;
+  --pen: #fca5a5;
+  --penbg: #3a1414;
+  --warn: #3d2e05;
+  --warnink: #fcd34d;
+  --ok: #4ade80;
+}
+
+[data-tema='luminos'] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --sheet: #ffffff;
+  --panel: #f5f5f5;
+  --ink: #171717;
+  --ink2: #525252;
+  --mute: #737373;
+  --line: #e5e5e5;
+  --acc: #2454ff;
+  --acchover: #1d43d8;
+  --accink: #ffffff;
+  --acctext: #2454ff;
+  --tint: #eef2ff;
+  --focus: #2454ff;
+  --pen: #b91c1c;
+  --penbg: #fef2f2;
+  --warn: #fef3c7;
+  --warnink: #78350f;
+  --ok: #15803d;
+}
+
+:root {
+  --sans: InterVariable, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--sans);
+  /* Formele Inter care deosebesc I, l și 1: contează la măsurători. */
+  font-feature-settings: 'ss04';
+  caret-color: var(--acc);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--tint);
+}
+
+h1 + .subtitlu {
+  margin: -16px 0 20px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--acctext);
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Coloane de cifre și date: lățimi egale, ca să se alinieze pe verticală. Nu global, fiindcă lățește și cratimele. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Textul rezultatului: măsură de citit și zero tăiat, ca 0 să nu se confunde cu O la măsurători și acronime. */
+.text-rezultat {
+  max-width: 74ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  font-feature-settings: 'ss02';
+}
+
+/* Starea rezultatului: CIORNĂ, REVIZIE, VERIFICAT. Plată, nerotită. */
+.eticheta-stare {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink2);
+  font: 500 11px/1.5 var(--mono);
+  font-feature-settings: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Identificatori de examinare, coduri. */
+.cod {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-feature-settings: normal;
+}
+
+.secundar {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.ascuns {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.gol {
+  max-width: 60ch;
+  color: var(--ink2);
+}
+
+.eroare {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--penbg);
+  color: var(--pen);
+  font-size: 13px;
+}
+
+/* Panouri, câmpuri, butoane */
+
+.panou {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+}
+
+.camp {
+  display: grid;
+  gap: 6px;
+}
+
+.camp > span {
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms;
+}
+
+input:hover {
+  border-color: var(--mute);
+}
+
+input:focus-visible {
+  border-color: var(--focus);
+  outline-offset: 0;
+}
+
+.buton {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.buton:hover {
+  background: var(--panel);
+  border-color: var(--mute);
+}
+
+.buton:active {
+  background: var(--line);
+}
+
+.buton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.buton.principal {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--accink);
+}
+
+.buton.principal:hover,
+.buton.principal:active {
+  border-color: var(--acchover);
+  background: var(--acchover);
+}
+
+.buton.pericol {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+.buton.pericol:hover {
+  border-color: var(--pen);
+  background: var(--penbg);
+}
+
+.buton.mic {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* Paginile din afara aplicației */
+
+.centrat {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 28px 16px;
+}
+
+.marca-bloc {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.marca-bloc p {
+  margin: 0;
+}
+
+.marca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Sigla (brand/README.md): felii și litere în culoarea textului, punctul în --pen. */
+.marca svg {
+  display: block;
+  flex: none;
+  width: auto;
+  fill: currentColor;
+}
+
+.marca .sigla {
+  height: 40px;
+}
+
+.marca .semn {
+  height: 28px;
+}
+
+.marca .marca-punct {
+  fill: var(--pen);
+}
+
+/* Indiciu în dreapta unui element, la trecerea cu mouse-ul sau la focus. */
+.indiciu {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms, visibility 150ms;
+}
+
+:hover > .indiciu,
+:focus-visible > .indiciu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.formular {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 360px);
+  padding: 24px;
+}
+
+.formular h1,
+.formular p {
+  margin: 0;
+}
+
+.formular form {
+  display: grid;
+  gap: 16px;
+}
+
+/* Cadrul aplicației */
+
+.cadru {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+/* Pe suprafața secundară se folosește textul secundar, nu cel estompat (contrast). */
+.meniu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 8px;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.meniu .marca {
+  align-self: flex-start;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+.meniu .marca .sigla {
+  height: 38px;
+}
+
+/* Meniul restrâns la pictograme arată doar semnul mic, centrat pe coloana pictogramelor. */
+.meniu .marca .semn {
+  display: none;
+}
+
+.cadru[data-meniu='restrans'] .meniu .marca {
+  align-self: center;
+  padding: 0;
+}
+
+.cadru[data-meniu='restrans'] .meniu .marca .sigla {
+  display: none;
+}
+
+.cadru[data-meniu='restrans'] .meniu .marca .semn {
+  display: block;
+  height: 34px;
+}
+
+.meniu nav {
+  display: grid;
+  gap: 2px;
+}
+
+.meniu nav a,
+.meniu-actiune {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.meniu nav a:hover,
+.meniu-actiune:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.meniu nav a[aria-current='page'] {
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+.meniu nav svg,
+.meniu-actiune svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meniu-jos {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.meniu-utilizator {
+  margin: 0 0 4px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continut {
+  min-width: 0;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+/* Tabele */
+
+.panou:has(> table) {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 10px 16px;
+  background: var(--panel);
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+th,
+td {
+  white-space: nowrap;
+}
+
+td {
+  height: 44px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--line);
+}
+
+td.actiuni {
+  text-align: right;
+}
+
+td.actiuni > * {
+  margin-left: 8px;
+}
+
+td.actiuni form {
+  display: inline-block;
+}
+
+td.actiuni .confirmare {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Culorile de stare poartă sens și nu depind de accent. */
+.stare {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stare-in_asteptare {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--warn);
+  color: var(--warnink);
+}
+
+.stare-aprobat {
+  color: var(--ok);
+}
+
+.stare-blocat {
+  color: var(--pen);
+}
+
+@media (max-width: 900px) {
+  .cadru {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .meniu {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .meniu nav,
+  .meniu-jos {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .meniu-jos {
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .meniu-utilizator {
+    margin: 0 8px 0 0;
+  }
+
+  .meniu nav a,
+  .meniu-actiune {
+    width: auto;
+  }
+
+  .continut {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Tiparul e monocrom, indiferent de temă. */
+@media print {
+  :root,
+  [data-tema] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --sheet: #ffffff;
+    --panel: #ffffff;
+    --ink: #000000;
+    --ink2: #000000;
+    --mute: #404040;
+    --line: #a3a3a3;
+    --acc: #000000;
+    --acchover: #000000;
+    --acctext: #000000;
+    --tint: #ffffff;
+    --pen: #000000;
+    --penbg: #ffffff;
+    --warn: #ffffff;
+    --warnink: #000000;
+    --ok: #000000;
+  }
+
+  .meniu {
+    display: none;
+  }
+
+  .cadru {
+    display: block;
+  }
+}
+
+/* Pagină de citit (Despre Iuvo): o coloană, măsură de text, ierarhie prin grosime. */
+.meniu-actiune[aria-current='page'] {
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+/* Pagina „Despre”: o coloană de citit, cu ierarhie din mărime și grosime. */
+
+.despre {
+  max-width: 640px;
+  padding-bottom: 48px;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.despre p {
+  margin: 0 0 12px;
+}
+
+.despre h2 {
+  margin: 48px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+
+.despre-cap {
+  margin: 16px 0 40px;
+}
+
+/* Titlul paginii e sigla, mare. Marginile negative scot spațiul liber din desen. */
+.cuvant {
+  margin: -12px 0 -32px -3px;
+  line-height: 1;
+}
+
+.cuvant .sigla {
+  display: block;
+  width: auto;
+  height: 136px;
+  fill: currentColor;
+}
+
+.cuvant .marca-punct {
+  fill: var(--pen);
+}
+
+.despre .cuvant-sens {
+  margin: 12px 0 0;
+  color: var(--ink2);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.cuvant-sens strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Intrarea de dicționar: cuvânt-titlu aldin, forme, abrevieri cursive, sensuri numerotate, rânduri agățate. */
+.dictionar {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+}
+
+.dictionar-cap {
+  font-size: 17px;
+}
+
+.dictionar-cap b {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dictionar-cap i,
+.abreviere {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.abreviere {
+  font-style: italic;
+}
+
+.dictionar ol {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: sens;
+}
+
+.dictionar li {
+  position: relative;
+  padding-left: 28px;
+  counter-increment: sens;
+}
+
+.dictionar li::before {
+  content: counter(sens) '.';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.dictionar-citat,
+.dictionar-familie {
+  padding-left: 28px;
+}
+
+.dictionar-sursa {
+  display: block;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.despre .dictionar-familie {
+  margin: 0;
+}
+
+/* Conjugarea: formele în font monospațiat, ca într-un tabel de gramatică. */
+.conjugare {
+  width: auto;
+  margin: 24px 0 0 24px;
+}
+
+.conjugare caption {
+  padding-bottom: 8px;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.conjugare th,
+.conjugare td {
+  height: auto;
+  padding: 3px 32px 3px 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+
+.conjugare th {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.conjugare td[lang='la'] {
+  font-family: var(--mono);
+  font-feature-settings: normal;
+}
+
+.conjugare-eu td {
+  color: var(--acctext);
+  font-weight: 600;
+}
+
+.despre .despre-teza {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.despre-final {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.despre .despre-slogan {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.despre .despre-credit {
+  margin: 0;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.despre-credit strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .cuvant {
+    margin: -8px 0 -22px -2px;
+  }
+
+  .cuvant .sigla {
+    height: 96px;
+  }
+
+  .conjugare {
+    margin-left: 0;
+  }
+}
+
+/* --- Nomenclatoare și șabloane --- */
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+select,
+textarea {
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms;
+}
+
+select {
+  height: 36px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  padding: 10px;
+  resize: vertical;
+}
+
+select:hover,
+textarea:hover {
+  border-color: var(--mute);
+}
+
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--focus);
+  outline-offset: 0;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  color: var(--mute);
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--acc);
+}
+
+a.buton {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Titlul paginii cu acțiunile ei pe același rând. */
+.bara {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bara h1 {
+  margin: 0;
+}
+
+.bara + .subtitlu {
+  margin: -16px 0 20px;
+}
+
+.bara-actiuni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.inapoi {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.explicatie {
+  margin: 0 0 16px;
+}
+
+.sub-lista {
+  margin: 12px 0 0;
+}
+
+.panou + .panou,
+.doua-coloane + .doua-coloane,
+.panou + .doua-coloane {
+  margin-top: 16px;
+}
+
+/* File: aceeași pagină, alt nomenclator. */
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.file a {
+  margin-bottom: -1px;
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.file a:hover {
+  color: var(--ink);
+}
+
+.file a[aria-current='page'] {
+  border-bottom-color: var(--acc);
+  color: var(--acctext);
+}
+
+/* Liste editabile pe loc. */
+.panou.lista {
+  padding: 0;
+}
+
+.rand-nomenclator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.rand-nomenclator.rand-nou {
+  border-top: 0;
+  background: var(--panel);
+  border-radius: 8px 8px 0 0;
+}
+
+.rand-nomenclator input:not(.ingust) {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.rand-nomenclator input.ingust {
+  flex: 0 1 180px;
+}
+
+/* În rândurile existente câmpul arată ca text până îl atingi. */
+.rand-nomenclator:not(.rand-nou) input,
+.rand-nomenclator:not(.rand-nou) select {
+  border-color: transparent;
+  background: none;
+}
+
+.rand-nomenclator:not(.rand-nou) input:hover:enabled,
+.rand-nomenclator:not(.rand-nou) select:hover:enabled {
+  border-color: var(--line);
+}
+
+.rand-nomenclator:not(.rand-nou) input:focus-visible,
+.rand-nomenclator:not(.rand-nou) select:focus-visible {
+  border-color: var(--focus);
+  background: var(--sheet);
+}
+
+.rand-actiuni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rand-actiuni .eroare {
+  padding: 4px 8px;
+}
+
+.rand-gol {
+  margin: 0;
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+tr.rand-arhivat td,
+tr.rand-arhivat a {
+  color: var(--mute);
+}
+
+/* Filtre deasupra unei liste. */
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filtre .camp-lat {
+  flex: 1 1 240px;
+}
+
+.bifa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.filtre > a {
+  align-self: center;
+  font-size: 13px;
+}
+
+.eticheta {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+/* Editorul de șablon. */
+.campuri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 16px;
+}
+
+.campuri .camp,
+.filtre .camp {
+  min-width: 0;
+}
+
+.campuri input,
+.campuri select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.campuri .camp-lat {
+  grid-column: span 2;
+}
+
+.doua-coloane {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.doua-coloane > .panou + .panou {
+  margin-top: 0;
+}
+
+.editor-sablon textarea[name='text'] {
+  min-height: 420px;
+  max-width: none;
+}
+
+.editor-sablon #ajutor-format {
+  margin: 8px 0 0;
+}
+
+.previzualizare p {
+  margin: 0;
+}
+
+.previzualizare .rand-liber {
+  height: 0.8em;
+}
+
+.rand-optional {
+  color: var(--mute);
+  font-style: italic;
+}
+
+/* Titlul de secțiune există doar în editorul de șabloane; nu intră în rezultat. */
+.rand-sectiune {
+  margin: 12px 0 4px !important;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink2);
+  font: 500 11px/1.5 var(--mono);
+  font-feature-settings: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gol-sablon {
+  white-space: nowrap;
+}
+
+.gol-loc {
+  display: inline-block;
+  width: 2.6em;
+  border-bottom: 1px solid var(--mute);
+}
+
+.gol-bara {
+  margin: 0 0.25em;
+  color: var(--mute);
+  font-style: normal;
+}
+
+.marcaj-necunoscut {
+  border-radius: 3px;
+  background: var(--warn);
+  color: var(--warnink);
+}
+
+.avertismente {
+  margin: 12px 0 0;
+  padding: 8px 12px 8px 28px;
+  border-radius: 6px;
+  background: var(--warn);
+  color: var(--warnink);
+  font-size: 13px;
+}
+
+.puncte {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: punct;
+}
+
+.puncte li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  counter-increment: punct;
+}
+
+.puncte li::before {
+  content: counter(punct) '.';
+  width: 1.5em;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.puncte input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Administrarea stă în josul meniului, deasupra contului. */
+.meniu-secundar {
+  margin-top: auto;
+}
+
+.meniu-secundar + .meniu-jos {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .doua-coloane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campuri .camp-lat {
+    grid-column: auto;
+  }
+
+  .meniu-secundar {
+    margin-top: 0;
+  }
+}
+
+.doua-coloane + .panou {
+  margin-top: 16px;
+}
+
+/* --- Ecrane care încap în fereastră, filtre pe loc, meniu restrâns --- */
+
+/* Antetul și filtrele stau pe loc; derulează doar partea marcată .intins. Sub 480px înălțime derulează pagina. */
+.ecran {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 480px;
+}
+
+.ecran > * {
+  flex: none;
+}
+
+.ecran > .intins {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.ecran > .gol {
+  margin-top: 8px;
+}
+
+.panou.intins th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Coloane cu lățimi fixe: un nume lung se taie cu „…” în loc să lățească tabelul peste ecran. */
+.tabel-fix {
+  table-layout: fixed;
+}
+
+.tabel-fix th,
+.tabel-fix td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panou.intins:has(> .tabel-fix) {
+  overflow-x: hidden;
+}
+
+/* Liste lungi: rânduri mai dese. */
+.panou.des td {
+  height: 36px;
+  padding-block: 4px;
+}
+
+.firimituri {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.firimituri a {
+  color: var(--ink2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.firimituri a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.firimituri span[aria-hidden] {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.firimituri a,
+.firimituri span[aria-hidden] {
+  flex: none;
+}
+
+.firimituri-titlu {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Titlul lung se taie; acțiunile rămân pe același rând cu el. */
+.editor-sablon .bara {
+  flex-wrap: nowrap;
+}
+
+.editor-sablon .bara h1 {
+  flex: 1 1 0;
+}
+
+.editor-sablon .bara-actiuni {
+  flex: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.filtre select {
+  flex: none;
+  width: 170px;
+}
+
+/* Într-o listă deasă, titlurile sunt text; sublinierea apare când ești pe ele. */
+.panou.des td a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.panou.des td a:hover,
+.panou.des td a:focus-visible {
+  color: var(--acctext);
+  text-decoration: underline;
+}
+
+.coloana-corp {
+  padding-right: 12px;
+}
+
+/* Filtrele: un singur rând, fără etichete deasupra și fără buton de trimitere. */
+.filtre {
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.filtre .cautare {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 300px;
+}
+
+.filtre-rezumat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 0 auto;
+  font-size: 13px;
+}
+
+button.legatura {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acctext);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.segmente {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.segmente button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.segmente button:hover {
+  color: var(--ink);
+}
+
+.segmente button[aria-pressed='true'] {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.segmente .num,
+.file .num {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.segmente button[aria-pressed='true'] .num {
+  color: var(--ink2);
+}
+
+.file .num {
+  margin-left: 6px;
+}
+
+/* Nomenclatoare: rândul de adăugare rămâne sus cât derulezi lista. */
+.rand-nomenclator[hidden] {
+  display: none;
+}
+
+.panou.lista.intins .rand-nou {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+
+.panou.lista.intins .rand-nou + .rand-nomenclator {
+  border-top: 0;
+}
+
+.rand-nomenclator {
+  flex-wrap: nowrap;
+  padding-block: 4px;
+}
+
+.rand-nomenclator.rand-nou {
+  padding-block: 8px;
+}
+
+.rand-nomenclator textarea {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  resize: none;
+  field-sizing: content;
+  line-height: 20px;
+}
+
+.rand-nomenclator:not(.rand-nou) textarea {
+  border-color: transparent;
+  background: none;
+}
+
+.rand-nomenclator:not(.rand-nou) textarea:hover:enabled {
+  border-color: var(--line);
+}
+
+.rand-nomenclator:not(.rand-nou) textarea:focus-visible {
+  border-color: var(--focus);
+  background: var(--sheet);
+}
+
+.rand-actiuni {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+/* Acțiunile unui rând apar când ești pe el, ca lista să rămână ușor de citit. */
+@media (hover: hover) {
+  .rand-nomenclator:not(.rand-nou):not(:hover):not(:focus-within) .rand-actiuni .buton {
+    opacity: 0;
+  }
+}
+
+.explicatie {
+  margin: 0 0 12px;
+}
+
+/* Editorul de șablon: câmpurile pe un rând, textul și previzualizarea pe înălțimea rămasă. */
+.editor-sablon .bara {
+  margin-bottom: 12px;
+}
+
+.editor-sablon .campuri {
+  grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.editor-sablon .campuri .camp-lat {
+  grid-column: auto;
+}
+
+.editor-sablon .campuri .camp > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecran > .doua-coloane.intins {
+  align-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: visible;
+}
+
+.coloana {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px;
+}
+
+.coloana h2 {
+  margin: 0;
+  line-height: 36px;
+}
+
+.coloana .segmente {
+  align-self: flex-start;
+}
+
+.coloana-corp {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.coloana-corp[hidden] {
+  display: none;
+}
+
+.editor-sablon .coloana textarea[name='text'] {
+  flex: 1 1 0;
+  min-height: 0;
+  resize: none;
+}
+
+.ajutor summary {
+  width: fit-content;
+  border-radius: 4px;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ajutor summary:hover {
+  color: var(--ink);
+}
+
+.ajutor p {
+  margin: 6px 0 0;
+}
+
+/* Meniul restrâns la pictograme: numele apar ca indiciu la trecerea cu mouse-ul sau la focus. */
+.meniu {
+  position: relative;
+  z-index: 2;
+}
+
+.meniu-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.meniu-cap .marca {
+  align-self: center;
+}
+
+.meniu-cap .meniu-comutator {
+  flex: none;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+@media (min-width: 901px) {
+  .cadru {
+    transition: grid-template-columns 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cadru[data-meniu='restrans'] {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .cadru[data-meniu='restrans'] .meniu nav a,
+  .cadru[data-meniu='restrans'] .meniu-actiune {
+    position: relative;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-text {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  .cadru[data-meniu='restrans'] a:hover > .meniu-text,
+  .cadru[data-meniu='restrans'] a:focus-visible > .meniu-text,
+  .cadru[data-meniu='restrans'] button:hover > .meniu-text,
+  .cadru[data-meniu='restrans'] button:focus-visible > .meniu-text {
+    opacity: 1;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-utilizator {
+    display: none;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-cap {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-cap .marca {
+    padding: 0;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-cap .meniu-comutator {
+    width: 100%;
+  }
+
+  /* Fără nume lângă ele, pictogramele poartă singure meniul: mai mari, iar pagina curentă pe fond plin de accent. */
+  .cadru[data-meniu='restrans'] .meniu nav a,
+  .cadru[data-meniu='restrans'] .meniu-actiune {
+    height: 36px;
+    color: var(--ink);
+  }
+
+  .cadru[data-meniu='restrans'] .meniu nav {
+    gap: 6px;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu nav svg,
+  .cadru[data-meniu='restrans'] .meniu-actiune svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.75;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu nav a[aria-current='page'] {
+    background: var(--acc);
+    color: var(--accink);
+  }
+}
+
+@media (max-width: 900px) {
+  .cadru {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .continut {
+    overflow-y: visible;
+  }
+
+  .ecran {
+    height: auto;
+    min-height: 0;
+  }
+
+  .ecran > .intins {
+    flex: none;
+    overflow: visible;
+  }
+
+  .panou.intins:has(> table) {
+    overflow-x: auto;
+  }
+
+  .meniu-comutator {
+    display: none;
+  }
+
+  .editor-sablon .bara,
+  .editor-sablon .bara-actiuni {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .filtre select {
+    flex: 1 1 140px;
+  }
+
+  .editor-sablon .campuri {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .editor-sablon .coloana textarea[name='text'] {
+    flex: none;
+    min-height: 360px;
+  }
+
+  .coloana-corp {
+    flex: none;
+    overflow: visible;
+  }
+
+  .rand-nomenclator {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .cadru {
+    display: block;
+    height: auto;
+  }
+
+  .continut {
+    overflow: visible;
+  }
+}
+
+/* --- Sesiunea zilei și redactarea --- */
+
+.ascuns-vizual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.taiat {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink2);
+  font: 500 11px/1.5 var(--mono);
+}
+
+/* Cardul sesiunii, în meniu: unde lucrezi azi, pentru cine, câte ai scris. */
+.sesiune {
+  display: grid;
+  gap: 2px;
+  margin: 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  font-size: 13px;
+}
+
+.sesiune p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sesiune-spital {
+  font-weight: 600;
+}
+
+.sesiune-medic,
+.sesiune-azi {
+  color: var(--ink2);
+}
+
+.sesiune-schimba {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  text-underline-offset: 2px;
+}
+
+.sesiune-schimba svg {
+  display: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sesiune-numar,
+.doar-restrans {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .cadru[data-meniu='restrans'] .sesiune {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cadru[data-meniu='restrans'] .sesiune p {
+    display: none;
+  }
+
+  .cadru[data-meniu='restrans'] .sesiune-schimba {
+    position: relative;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+
+  .cadru[data-meniu='restrans'] .sesiune-schimba:hover {
+    background: var(--line);
+  }
+
+  .cadru[data-meniu='restrans'] .sesiune-schimba svg {
+    display: block;
+  }
+
+  /* Numărul de azi, pe colțul pictogramei. */
+  .cadru[data-meniu='restrans'] .sesiune-numar {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    display: block;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--acc);
+    color: var(--accink);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .cadru[data-meniu='restrans'] .doar-restrans {
+    display: inline;
+  }
+}
+
+@media (max-width: 900px) {
+  .sesiune {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .sesiune-schimba {
+    margin-top: 0;
+  }
+}
+
+/* Alegerea sesiunii. */
+.formular-sesiune {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.alegeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.alegere {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.alegere legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alegere label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.alegere label:hover {
+  background: var(--panel);
+}
+
+.alegere label:has(:checked) {
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+.alegere input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--acc);
+}
+
+/* Pornirea unui rezultat. */
+.ciorne {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin: 0 0 12px;
+  overflow: hidden;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ciorne a {
+  flex: 0 1 auto;
+  min-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pornire-pacient {
+  align-items: flex-end;
+}
+
+.pornire-pacient .camp-nume {
+  flex: 1 1 280px;
+  max-width: 480px;
+}
+
+.pornire-pacient .camp-an input {
+  width: 180px;
+}
+
+.camp-pacient {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.camp-pacient input {
+  width: 100%;
+}
+
+/* Listă care se deschide sub un câmp: pacienți găsiți, fragmente de inserat. */
+.lista-plutitoare,
+.lista-fragmente ul {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+}
+
+.lista-plutitoare {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  width: max(100%, 340px);
+  max-width: min(480px, 80vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+.lista-plutitoare li,
+.lista-fragmente li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.lista-plutitoare li .secundar {
+  flex: none;
+  font-size: 12px;
+}
+
+.lista-plutitoare li[aria-selected='true'],
+.lista-fragmente li[aria-selected='true'],
+.tabel-alegere tr[aria-selected='true'] td {
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+.tabel-alegere tr {
+  cursor: pointer;
+}
+
+.tabel-alegere tr:hover td {
+  background: var(--panel);
+}
+
+.tabel-alegere tr[aria-selected='true'] .secundar {
+  color: inherit;
+}
+
+/* Ecranul de redactare. */
+.redactare .bara {
+  flex-wrap: nowrap;
+  margin-bottom: 4px;
+}
+
+.titlu-rezultat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.titlu-rezultat h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.redactare .bara-actiuni {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+.linie-examinare {
+  margin: 0 0 12px;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linie-examinare strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.redactare > .eroare {
+  margin-bottom: 12px;
+}
+
+.date-examinare {
+  grid-template-columns: minmax(0, 1.6fr) 110px 150px 150px minmax(0, 2fr);
+  margin-bottom: 12px;
+}
+
+.avertisment-date {
+  margin: -4px 0 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--warn);
+  color: var(--warnink);
+  font-size: 13px;
+}
+
+.ecran > .redactare-coloane {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+}
+
+.bara-editor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bara-editor p {
+  margin: 0 0 0 auto;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista-fragmente {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  width: min(560px, 100%);
+  padding: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+.lista-fragmente ul {
+  max-height: 264px;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.lista-fragmente p {
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.camp-rand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.camp-rand select {
+  height: 32px;
+}
+
+/* Editorul: câmpul de text stă dedesubt, cu literele transparente; stratul de deasupra desenează același text cu marcajele lui. */
+.editor-strat {
+  position: relative;
+  max-width: none;
+  min-height: 100%;
+}
+
+.editor-oglinda,
+.editor-strat textarea {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  tab-size: 4;
+}
+
+.editor-oglinda {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  pointer-events: none;
+}
+
+.editor-strat textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: transparent;
+  caret-color: var(--ink);
+  resize: none;
+}
+
+.editor-strat textarea::selection {
+  background: var(--tint);
+  color: transparent;
+}
+
+.strat-optional {
+  color: var(--mute);
+  font-style: italic;
+}
+
+.strat-semn,
+.gol-text,
+.sugestie {
+  color: var(--mute);
+}
+
+.gol-text {
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+/* Panoul din dreapta: secțiuni una sub alta, derulate împreună. */
+.sectiuni {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.sectiuni > section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sectiuni > section + section {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sectiuni p,
+.coloana > p {
+  margin: 0;
+}
+
+.cap-sectiune {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cap-sectiune h2 {
+  margin: 0 auto 0 0;
+  line-height: 28px;
+}
+
+.cap-sectiune .secundar {
+  font-size: 12px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--line);
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+progress::-webkit-progress-value {
+  background: var(--acc);
+}
+
+progress::-moz-progress-bar {
+  background: var(--acc);
+}
+
+.bife {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bife label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bife label:hover {
+  background: var(--panel);
+}
+
+.bife input {
+  flex: none;
+  margin-top: 2px;
+}
+
+.bife label:has(:checked) span {
+  color: var(--ink2);
+}
+
+.masuratori th,
+.masuratori td {
+  height: 32px;
+  padding: 2px 6px 2px 0;
+  background: none;
+  font-size: 13px;
+}
+
+.masuratori th {
+  font-size: 12px;
+}
+
+.masuratori input {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+}
+
+.evolutie {
+  color: var(--ink2);
+  font-size: 12px;
+}
+
+.evolutie-crescut,
+.evolutie-scazut {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.text-anterior {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.concluzie {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+}
+
+.redactare > .panou.intins > .text-rezultat {
+  max-width: 74ch;
+  font-size: 15.5px;
+}
+
+@media (max-width: 900px) {
+  .redactare .bara,
+  .redactare .bara-actiuni {
+    flex-wrap: wrap;
+  }
+
+  .date-examinare {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .ecran > .redactare-coloane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-strat {
+    min-height: 360px;
+  }
+
+  .bara-editor p {
+    display: none;
+  }
+}
+
+/* --- Istoric: lista filtrată pe server și pagina unui rezultat --- */
+
+.perioada {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.perioada input {
+  width: 148px;
+  color-scheme: inherit;
+}
+
+/* Cât vine răspunsul serverului, lista veche rămâne pe loc, estompată, ca ecranul să nu sară. */
+.panou.in-lucru table {
+  opacity: 0.55;
+  transition: opacity 150ms 150ms;
+}
+
+.stare-rezultat-ciorna {
+  color: var(--ink2);
+}
+
+.stare-rezultat-verificat {
+  color: var(--ok);
+}
+
+.mai-multe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.fisa .bara {
+  flex-wrap: nowrap;
+  margin-bottom: 8px;
+}
+
+.fisa .bara h1 {
+  flex: 1 1 0;
+}
+
+.fisa .bara-actiuni {
+  flex: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.fisa > .linie-examinare,
+.fisa > .ca-la-caz {
+  margin: 0 0 12px;
+}
+
+.fisa > .linie-examinare {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ca-la-caz {
+  align-items: flex-end;
+}
+
+.ca-la-caz .camp-nume {
+  flex: 0 1 320px;
+}
+
+.ca-la-caz > .secundar,
+.ca-la-caz > .eroare {
+  flex: 1 1 280px;
+  align-self: center;
+  min-width: 0;
+  font-size: 13px;
+}
+
+/* Șapte coloane: celule mai strânse, ca datele să încapă întregi. */
+.tabel-istoric th,
+.tabel-istoric td {
+  padding-inline: 10px;
+}
+
+.tabel-istoric th:first-child,
+.tabel-istoric td:first-child {
+  padding-left: 16px;
+}
+
+.ecran > .fisa-coloane {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.text-fisa {
+  max-width: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fisa .coloana-corp h2 {
+  margin: 20px 0 6px;
+  line-height: 1.5;
+}
+
+.fisa .coloana-corp h2:first-child {
+  margin-top: 0;
+}
+
+.fisa .coloana-corp h2 select {
+  height: 28px;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.date-fisa {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.date-fisa > div {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.date-fisa dt {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.date-fisa dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tabel-masuratori {
+  table-layout: fixed;
+}
+
+.tabel-masuratori th,
+.tabel-masuratori td {
+  height: 32px;
+  padding: 4px 8px 4px 0;
+  overflow: hidden;
+  background: none;
+  text-overflow: ellipsis;
+}
+
+.notita,
+.rezumat-revizie {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Diferențele din revizie: ce a tăiat medicul coordonator e barat, ce a adăugat e în roșul stiloului. */
+.diferente {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding-left: 24px;
+}
+
+.diferente li > span {
+  display: block;
+}
+
+.diferente li > .secundar {
+  font-size: 12px;
+}
+
+.diferente .text-rezultat {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.diferente del {
+  color: var(--mute);
+}
+
+.diferente ins {
+  color: var(--pen);
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .fisa .bara,
+  .fisa .bara-actiuni {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .ecran > .fisa-coloane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Pe ecran îngust tabelul își păstrează coloanele și derulează pe orizontală în panoul lui. */
+  .tabel-istoric {
+    min-width: 820px;
+  }
+
+  .panou.intins:has(> .tabel-istoric) {
+    overflow-x: auto;
+  }
+}
+
+
+/*
+ * Inter doar cu forma dreaptă. În editorul de rezultate, rândurile opționale sunt cursive doar în stratul desenat,
+ * iar câmpul de text de dedesubt rămâne drept: cu italicul adevărat literele ar avea alte lățimi și cursorul n-ar mai
+ * cădea pe text. Fără fața italică, browserul înclină singur forma dreaptă și lățimile rămân aceleași.
+ */
+@font-face {
+  font-family: InterDrept;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/inter-ui/variable/InterVariable.woff2?v=4.1') format('woff2');
+}
+
+.editor-strat {
+  font-family: InterDrept, var(--sans);
+  font-synthesis: style;
+}
+
+.editor-strat textarea:focus-visible {
+  outline-offset: -1px;
+}
+
+.bara-editor .buton {
+  flex: none;
+  white-space: nowrap;
+}
+
+.masuratori td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* --- Statistici --- */
+
+/* Câmpurile de dată din filtre: eticheta pe același rând, ca filtrele să rămână pe o linie. */
+.camp-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.camp-data input {
+  width: 132px;
+  padding: 0 8px;
+  color-scheme: inherit;
+}
+
+.statistici .filtre select {
+  width: 148px;
+}
+
+.statistici .filtre {
+  flex-wrap: nowrap;
+}
+
+.statistici .filtre .segmente {
+  flex: none;
+}
+
+.statistici .filtre[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Rezumatul: un rând de cifre cu numele lor, nu carduri. */
+.statistici-rezumat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0 0 12px;
+}
+
+.statistici-rezumat > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.statistici-rezumat dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.statistici-rezumat dt {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.statistici-rezumat .secundar dd {
+  font-weight: 500;
+}
+
+.ecran > .statistici-coloane.intins {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  overflow: visible;
+}
+
+.statistici-dreapta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.statistici-dreapta > .panou {
+  flex: none;
+  margin-top: 0;
+}
+
+.statistici-dreapta > .statistici-etichete {
+  flex: 1 1 0;
+}
+
+.statistici-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.statistici .coloana h2 {
+  line-height: 24px;
+}
+
+.statistici .coloana .segmente {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tabel-statistici th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 8px;
+}
+
+.tabel-statistici th.num,
+.tabel-statistici td.num {
+  text-align: right;
+}
+
+.tabel-statistici td {
+  height: 32px;
+  padding: 4px 8px;
+}
+
+.tabel-statistici td a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tabel-statistici td a:hover,
+.tabel-statistici td a:focus-visible {
+  color: var(--acctext);
+  text-decoration: underline;
+}
+
+.tabel-statistici tfoot td {
+  color: var(--ink2);
+  font-weight: 600;
+}
+
+/* Bară orizontală: lungimea e numărul de rezultate, partea de accent e cât din ele au diferențe. */
+.bara-numar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bara-numar .num {
+  flex: none;
+  min-width: 3ch;
+  text-align: right;
+}
+
+/* `span.bara`, nu `.bara`: clasa fără element e antetul de pagină (titlu și acțiuni). */
+span.linie-bara {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+}
+
+span.linie-bara > span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--mute);
+  overflow: hidden;
+}
+
+span.linie-bara > span > span {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
+
+.statistici-etichete span.linie-bara > span {
+  background: var(--acc);
+}
+
+.legenda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.legenda span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--mute);
+}
+
+.legenda .legenda-diferente {
+  margin-left: 8px;
+  background: var(--acc);
+}
+
+/* Grafic în timp: o coloană pe interval, cu partea „cu diferențe” în accent, de jos. */
+.grafic {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 136px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafic li {
+  display: grid;
+  grid-template-rows: 16px minmax(0, 1fr) 16px 14px;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-items: center;
+  color: var(--ink2);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.grafic-numar {
+  color: var(--ink);
+}
+
+.grafic-bara {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: end;
+  width: 100%;
+  max-width: 36px;
+  min-height: 1px;
+  border-radius: 2px 2px 0 0;
+  background: var(--mute);
+  overflow: hidden;
+}
+
+.grafic-bara > span {
+  display: block;
+  background: var(--acc);
+}
+
+.grafic li:nth-child(n) {
+  grid-template-areas: 'numar' 'bara' 'nume' 'reper';
+}
+
+.grafic-numar {
+  grid-area: numar;
+}
+
+.grafic-bara {
+  grid-area: bara;
+}
+
+.grafic-nume {
+  grid-area: nume;
+  overflow: hidden;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.grafic-reper {
+  grid-area: reper;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+/* Multe coloane (zile): fără cifre deasupra și cu numele din două în două, ca să nu se calce. */
+.grafic-des {
+  gap: 2px;
+}
+
+.grafic-des .grafic-numar {
+  visibility: hidden;
+}
+
+.grafic-des li:nth-child(even) .grafic-nume {
+  visibility: hidden;
+}
+
+.grafic-des .grafic-nume {
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .statistici .filtre {
+    flex-wrap: wrap;
+  }
+
+  .ecran > .statistici-coloane.intins {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .statistici-dreapta > .statistici-etichete {
+    flex: none;
+  }
+}
+
+
+/* Chenarul editorului stă pe zona care derulează, nu pe câmpul de text, ca să rămână întreg când textul e lung. */
+.coloana-corp:has(> .editor-strat) {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+
+.coloana-corp:has(> .editor-strat):focus-within {
+  border-color: var(--focus);
+  outline: 1px solid var(--focus);
+}
+
+.editor-strat textarea,
+.editor-strat textarea:hover,
+.editor-strat textarea:focus-visible {
+  border-color: transparent;
+  outline: none;
+  background: none;
+}
+
+/* Confirmarea unei acțiuni fără întoarcere (finalizare, ștergerea ciornei): pe rândul de sub antet, în locul liniei examinării. */
+.confirmare-rand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.confirmare-rand > span {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+/* Mesajul de după o acțiune (copiat, finalizat) stă înaintea liniei examinării, nu în antet lângă nume. */
+.mesaj-fisa:not(:empty) {
+  margin-right: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Marcajele care se completează singure la finalizare ({{pacient}}, {{m:Ficat}}): în culoarea de accent, ca să se deosebească de text. */
+.marcaj-text {
+  border-radius: 2px;
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+.marcaj-automat {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--tint);
+  color: var(--acctext);
+  font-size: 0.9em;
+}
+
+
+/* Setări: alegerile în stânga, exemplul în dreapta. */
+.ecran > .setari-coloane {
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+}
+
+.setari-campuri {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.setari-campuri p {
+  margin: 0;
+}
+
+.grup-setari {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transition: opacity 150ms;
+}
+
+.grup-setari:disabled {
+  opacity: 0.45;
+}
+
+.grup-setari:disabled button,
+.grup-setari:disabled .bifa {
+  cursor: default;
+}
+
+.grup-setari .segmente {
+  justify-self: start;
+}
+
+.bifa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.stare-setari {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+/* Exemplul: fără culori proprii, ca și textul copiat; fontul și mărimea vin din setări. */
+.exemplu-copiere {
+  margin: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.exemplu-copiere.simplu {
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.setari-proba {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.setari-proba .buton {
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Revizia medicului coordonator, adăugată din istoric
+   -------------------------------------------------------------------------- */
+/* Câmpul în care se lipește revizia ține locul textului din fișă, pe toată înălțimea coloanei. */
+.fisa textarea.camp-revizie {
+  display: block;
+  width: 100%;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  outline-offset: -2px;
+}
+
+.fisa h2 label {
+  font: inherit;
+  color: inherit;
+}
+
+/* „Adaugă revizia” pe rândul din listă: la capătul celulei de stare. */
+.tabel-istoric td a.actiune-rand {
+  float: right;
+  color: var(--acctext);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.tabel-istoric td a.actiune-rand:hover {
+  text-decoration: underline;
+}
+
+
+/* Pagina publică de prezentare („/”, fără cont). Clase proprii, cu prefixul prez-. */
+.prez {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.prez p {
+  margin: 0;
+}
+
+.prez ::selection {
+  background: var(--acc);
+  color: var(--accink);
+}
+
+.prez-bara {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.prez-bara nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.prez-sigla svg {
+  display: block;
+  height: 36px;
+  width: auto;
+  fill: currentColor;
+}
+
+.prez-sigla .marca-punct {
+  fill: var(--pen);
+}
+
+.prez-legatura {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.prez-legatura:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prez-buton {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.prez-buton:hover {
+  border-color: var(--mute);
+  background: var(--panel);
+}
+
+.prez-buton.principal {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--accink);
+}
+
+.prez-buton.principal:hover {
+  border-color: var(--acchover);
+  background: var(--acchover);
+}
+
+.prez-bara .prez-buton {
+  height: 38px;
+  padding: 0 16px;
+}
+
+/* Începutul: titlul pe toată lățimea, corectat cu stiloul roșu al reviziei. */
+.prez-inceput {
+  padding: 72px 0 72px;
+}
+
+.prez h1 {
+  max-width: 13em;
+  margin: 0 0 40px;
+  font-size: clamp(40px, 7.4vw, 92px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.prez h1 del {
+  color: var(--mute);
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: 0.07em;
+}
+
+.prez h1 ins {
+  color: var(--pen);
+  text-decoration: none;
+}
+
+.prez-teza {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px 56px;
+}
+
+.prez-intro {
+  max-width: 34em;
+  color: var(--ink2);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.prez-actiuni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prez-nota {
+  margin-top: 12px !important;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+/* Singura mișcare a paginii: stiloul roșu trece o dată peste titlu. */
+@media (prefers-reduced-motion: no-preference) {
+  .prez h1 del {
+    animation: prez-taiat 500ms 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .prez h1 ins {
+    animation: prez-adaugat 800ms 1000ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes prez-taiat {
+  from {
+    color: var(--ink);
+    text-decoration-color: transparent;
+  }
+}
+
+@keyframes prez-adaugat {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.prez h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+/* Foaia de exemplu: textul rezultatului în stânga, nota de pe margine în dreapta. */
+.prez-lucru {
+  padding: 0 0 88px;
+}
+
+.prez-lucru h2 {
+  margin-bottom: 20px;
+}
+
+.prez-foaie {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+}
+
+.prez-foaie-cap {
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.prez-foaie ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prez-foaie li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.prez-rand {
+  padding: 14px 32px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.prez-margine {
+  padding: 15px 28px 15px 24px;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink2);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.prez-foaie li:first-child > p {
+  padding-top: 28px;
+}
+
+.prez-foaie li:last-child > p {
+  padding-bottom: 28px;
+}
+
+.prez-margine strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prez-rand.optional {
+  color: var(--mute);
+}
+
+.prez-rand mark {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--tint);
+  color: var(--acctext);
+}
+
+.prez-rand small {
+  margin-left: 8px;
+  color: var(--mute);
+  font: 500 13px/1 var(--mono);
+  white-space: nowrap;
+}
+
+.prez-rand del {
+  color: var(--pen);
+  text-decoration-thickness: 1.5px;
+}
+
+.prez-rand ins {
+  padding: 1px 3px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: var(--penbg);
+  color: var(--pen);
+  text-decoration: none;
+}
+
+.prez-legenda {
+  margin-top: 12px !important;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.prez-sectiune {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 24px 56px;
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+
+.prez-proza {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+}
+
+.prez-proza p:first-child {
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.prez-proza p + p,
+.prez-date dd {
+  color: var(--ink2);
+}
+
+.prez-limita {
+  padding: 104px 0;
+  border-top: 1px solid var(--line);
+}
+
+.prez-limita h2 {
+  max-width: 15em;
+  font-size: clamp(32px, 5.4vw, 68px);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.prez-limita p {
+  max-width: 36em;
+  margin-top: 28px;
+  color: var(--ink2);
+  font-size: 19px;
+}
+
+/* Datele: rânduri de fișă, termenul în stânga și explicația în dreapta. */
+.prez-date {
+  margin: 0;
+}
+
+.prez-date div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.prez-date div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prez-date div:last-child {
+  padding-bottom: 0;
+}
+
+.prez-date dt {
+  font-weight: 600;
+}
+
+.prez-date dd {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Încheierea: cuvântul, ca în dicționar, și ce înseamnă pentru aplicație. */
+.prez-incheiere {
+  align-items: start;
+  padding-bottom: 88px;
+}
+
+.prez-cuvant {
+  color: var(--ink2);
+  font-size: 16px;
+}
+
+.prez-cuvant b {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.prez-sens {
+  display: block;
+  margin-top: 8px;
+}
+
+.prez-slogan {
+  max-width: 14em;
+  margin-bottom: 28px !important;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.prez-subsol {
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.prez-subsol strong {
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .prez {
+    padding: 0 20px;
+    font-size: 16px;
+  }
+
+  .prez-bara {
+    padding: 16px 0;
+  }
+
+  .prez-sigla svg {
+    height: 30px;
+  }
+
+  .prez-bara .prez-legatura {
+    display: none;
+  }
+
+  .prez-inceput {
+    padding: 32px 0 56px;
+  }
+
+  .prez h1 {
+    margin-bottom: 28px;
+  }
+
+  .prez-teza,
+  .prez-sectiune,
+  .prez-foaie li,
+  .prez-date div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prez-intro,
+  .prez-limita p {
+    font-size: 17px;
+  }
+
+  .prez-lucru {
+    padding-bottom: 56px;
+  }
+
+  .prez-foaie-cap,
+  .prez-rand {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Pe ecran îngust nota vine sub rândul ei, tot pe fundalul marginii. */
+  .prez-rand {
+    padding-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .prez-margine,
+  .prez-foaie li:first-child > .prez-margine {
+    padding: 10px 16px 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prez-foaie li:last-child > .prez-margine {
+    padding-bottom: 14px;
+    border-bottom: 0;
+  }
+
+  .prez-foaie li:last-child > .prez-rand {
+    padding-bottom: 10px;
+  }
+
+  .prez-sectiune {
+    padding: 40px 0;
+  }
+
+  .prez-limita {
+    padding: 64px 0;
+  }
+
+  .prez-incheiere {
+    padding-bottom: 56px;
+  }
+}
+
+/* Ajutorul contextual: buton în meniu, panou peste marginea dreaptă. Nu e modal și nu mută pagina de sub el. */
+
+.meniu-actiune kbd {
+  margin-left: 4px;
+}
+
+.ajutor-panou {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100vw);
+  border-left: 1px solid var(--line);
+  background: var(--sheet);
+  box-shadow: -16px 0 40px rgb(0 0 0 / 0.16);
+  outline: none;
+  animation: ajutor-intra 160ms ease-out;
+}
+
+@keyframes ajutor-intra {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ajutor-panou {
+    animation: none;
+  }
+}
+
+.ajutor-cap {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ajutor-cap h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.ajutor-corp {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px 32px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ajutor-corp p {
+  margin: 0 0 8px;
+}
+
+.ajutor-corp .cod {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--acctext);
+  white-space: pre;
+}
+
+.ajutor-corp kbd {
+  white-space: nowrap;
+}
+
+.ajutor-corp table {
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+.ajutor-corp th,
+.ajutor-corp td {
+  height: auto;
+  padding: 6px 12px 6px 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.ajutor-corp thead th {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ajutor-scurtaturi th {
+  width: 46%;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ajutor-scurtaturi td {
+  color: var(--ink2);
+}
+
+.ajutor-corp details {
+  border-top: 1px solid var(--line);
+}
+
+.ajutor-corp details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ajutor-scurtaturi + details,
+.ajutor-pe-scurt + details {
+  margin-top: 16px;
+}
+
+.ajutor-corp summary {
+  padding: 10px 0;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ajutor-corp summary:hover {
+  color: var(--acctext);
+}
+
+.ajutor-corp details[open] {
+  padding-bottom: 8px;
+}
+
+.ajutor-corp ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.ajutor-corp li {
+  margin-bottom: 6px;
+}
+
+.ajutor-corp li::marker {
+  color: var(--mute);
+}
+
+.ajutor-exemplu {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rezumat-marcaje {
+  margin: 8px 0 0;
+}
+
+@media print {
+  .ajutor-panou {
+    display: none;
+  }
+}

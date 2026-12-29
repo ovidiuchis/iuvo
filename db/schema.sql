@@ -48,18 +48,24 @@ create table utilizatori (
 );
 
 -- Citește rolul fără să treacă prin politicile tabelului (altfel politica s-ar apela pe ea însăși).
+-- Schema temporară e pusă la coadă: altfel un tabel temporar numit „utilizatori” ar răspunde în locul celui adevărat.
 create or replace function app_este_superadmin() returns boolean
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = pg_catalog, public, pg_temp
 as $$ select exists (select 1 from utilizatori where id = app_uid() and rol = 'superadmin' and stare = 'aprobat') $$;
 
 create table audit_log (
   id        bigint generated always as identity primary key,
-  user_id   uuid not null references utilizatori (id),
+  user_id   uuid references utilizatori (id),  -- lipsește doar la o autentificare eșuată cu email necunoscut
   actiune   text not null,                 -- ex. 'autentificare', 'rezultat.finalizat', 'revizie.adaugata'
   tinta     text,                          -- ex. 'rezultate:<uuid>'
-  detalii   jsonb,
+  detalii   jsonb,                         -- doar id-uri și numere, niciodată nume sau text
+  adresa_ip text,                          -- doar la evenimentele de autentificare
+  agent     text,
   la        timestamptz not null default now()
 );
+create index audit_log_pe_user on audit_log (user_id, la desc);
+-- Evenimentele de autentificare le scrie iuvo_auth, iar contoarele de cereri stau în limite_cereri:
+-- vezi db/migrari/005_limitare_si_jurnal.sql (rolul iuvo_auth apare abia în migrarea 001).
 
 -- ---------------------------------------------------------------------------
 -- Nomenclatoare (toate per cont, editabile de medic)
@@ -191,6 +197,12 @@ create table setari_user (
   spital_curent_id   uuid,
   medic_curent_id    uuid,
   tema               text not null default 'intunecat' check (tema in ('intunecat', 'luminos')),
+  -- Cum se copiază un rezultat în clipboard; 'simplu' = doar text, fără formatare.
+  copiere_font            text not null default 'simplu'
+    check (copiere_font in ('simplu', 'Arial', 'Times New Roman', 'Calibri', 'Cambria', 'Verdana', 'Tahoma')),
+  copiere_marime          smallint not null default 11 check (copiere_marime between 9 and 14),
+  copiere_titlu_ingrosat  boolean not null default true,
+  copiere_spatiere        text not null default '1' check (copiere_spatiere in ('1', '1.15', '1.5')),
   foreign key (spital_curent_id, user_id) references spitale (id, user_id),
   foreign key (medic_curent_id, user_id) references medici_coordonatori (id, user_id)
 );
@@ -344,6 +356,11 @@ end $$;
 grant delete on prescurtari, sabloane_referinte, masuratori, revizii_diferente to iuvo_app;
 grant select on rezultate_cu_numar to iuvo_app;
 
+-- O ciornă se poate șterge; un rezultat finalizat sau verificat, niciodată.
+grant delete on rezultate to iuvo_app;
+create policy doar_ciornele_se_sterg on rezultate as restrictive for delete
+  using (stare = 'ciorna' and text_final is null);
+
 -- Conturi: fiecare își vede rândul; superadminul vede toate conturile și le poate aproba sau bloca.
 -- Superadminul NU primește nicio politică pe tabelele de date, deci prin aplicație nu vede pacienții nimănui.
 alter table utilizatori enable row level security;
@@ -352,9 +369,18 @@ create policy cont_propriu on utilizatori for select using (id = app_uid() or ap
 create policy cont_propriu_modificare on utilizatori for update
   using (id = app_uid() or app_este_superadmin())
   with check (id = app_uid() or app_este_superadmin());
+-- Conturile le creează doar biblioteca de autentificare: migrarea 004 restrânge politica la rolul iuvo_auth
+-- (care apare abia în migrarea 001). iuvo_app nu inserează și schimbă doar coloanele aprobării.
 create policy inregistrare on utilizatori for insert
   with check (rol = 'medic' and stare = 'in_asteptare');
-grant select, insert, update on utilizatori to iuvo_app;
+grant select on utilizatori to iuvo_app;
+grant update (stare, aprobat_de, aprobat_la) on utilizatori to iuvo_app;
+
+-- Rolurile aplicației nu creează tabele temporare.
+do $$
+begin
+  execute format('revoke temporary on database %I from public', current_database());
+end $$;
 
 -- Un medic nu își poate schimba singur rolul sau starea.
 create or replace function utilizatori_protejeaza_rolul() returns trigger

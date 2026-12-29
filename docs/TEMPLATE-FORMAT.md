@@ -33,6 +33,24 @@ Golurile se scriu între acolade duble, în interiorul unui rând.
 
 În redactare, un gol apare ca spațiu subliniat. `Tab` sare la următorul. Un gol cu etichetă creează sau actualizează rândul corespunzător din tabelul de măsurători.
 
+## Câmpuri care se completează singure
+
+Se scriu tot între acolade duble. În ciornă rămân ca marcaj, evidențiat; valoarea li se pune la finalizare, din datele rezultatului așa cum sunt în acel moment, deci schimbarea datei sau a diagnosticului pe parcurs nu lasă text vechi în urmă.
+
+| Marcaj | Se înlocuiește cu |
+|---|---|
+| `{{eu}}` | numele medicului care scrie (al contului) |
+| `{{pacient}}` | numele pacientului |
+| `{{dataex}}` | data examinării, ca `zz.ll.aaaa` |
+| `{{datain}}` | data interpretării, ca `zz.ll.aaaa` |
+| `{{diagnostic}}` | diagnosticul de trimitere |
+| `{{m:Ficat}}` | măsurătoarea cu eticheta „Ficat” din tabelul de măsurători, ca `12/8/5` |
+
+- Un `{{m:Eticheta}}` din text face să apară în tabelul de măsurători rândul cu acea etichetă, de completat. Eticheta e și cea după care se compară cu examinarea anterioară a pacientului. Majusculele nu contează.
+- Dacă la finalizare lipsește o valoare (diagnostic necompletat, măsurătoare fără valoare), finalizarea se oprește și spune ce lipsește: fie completezi, fie ștergi marcajul din text.
+- Un marcaj aflat pe un rând opțional rămas neatins nu cere nimic: rândul oricum nu intră în rezultat.
+- „Fă ca la cazul acesta” pleacă de la ciorna cu marcaje, nu de la textul final, ca numele și măsurătorile pacientului vechi să nu ajungă la cel nou.
+
 ## Calcule
 
 Un calcul se scrie cu `=` și folosește golurile cu nume din același șablon.

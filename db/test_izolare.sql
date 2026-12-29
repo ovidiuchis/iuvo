@@ -8,6 +8,8 @@ begin;
 -- Trei conturi create direct de proprietar (ca la o înregistrare urmată de aprobare).
 -- Proprietarul tabelului ocolește politicile doar cât timp ele nu sunt forțate; tranzacția e anulată la final.
 alter table utilizatori no force row level security;
+-- Baza poate avea deja conturi; superadminul trebuie să le vadă pe toate, deci se numără dinainte.
+select set_config('test.conturi_existente', (select count(*) from utilizatori)::text, true);
 insert into utilizatori (id, email, nume, rol, stare) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.invalid', 'Medic A', 'medic', 'aprobat'),
   ('00000000-0000-0000-0000-00000000000b', 'b@test.invalid', 'Medic B', 'medic', 'aprobat'),
@@ -68,8 +70,33 @@ begin
   begin
     update utilizatori set rol = 'superadmin' where id = app_uid();
     assert false, 'schimbarea propriului rol trebuia refuzată';
+  exception when raise_exception or insufficient_privilege then null;
+  end;
+
+  -- Nici starea: coloana o poate scrie rolul aplicației, dar triggerul o lasă doar superadminului.
+  begin
+    update utilizatori set stare = 'blocat' where id = app_uid();
+    assert false, 'schimbarea propriei stări trebuia refuzată';
   exception when raise_exception then null;
   end;
+
+  -- Rolul aplicației nu creează conturi și nu schimbă datele de profil.
+  begin
+    insert into utilizatori (email, nume, rol, stare) values ('c@test.invalid', 'Medic C', 'medic', 'in_asteptare');
+    assert false, 'crearea unui cont cu rolul aplicației trebuia refuzată';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update utilizatori set nume = 'Alt nume' where id = app_uid();
+    assert false, 'schimbarea numelui cu rolul aplicației trebuia refuzată';
+  exception when insufficient_privilege then null;
+  end;
+
+  -- Fără tabele temporare: unul numit „utilizatori” ar putea păcăli o funcție „security definer”.
+  assert not has_database_privilege('iuvo_app', current_database(), 'TEMPORARY'),
+    'iuvo_app nu trebuie să poată crea tabele temporare';
+  assert not has_database_privilege('iuvo_auth', current_database(), 'TEMPORARY'),
+    'iuvo_auth nu trebuie să poată crea tabele temporare';
 
   assert (select count(*) from utilizatori) = 1, 'B trebuie să vadă doar contul propriu';
 end $$;
@@ -79,7 +106,8 @@ select set_config('app.user_id', '00000000-0000-0000-0000-0000000000ff', true);
 
 do $$
 begin
-  assert (select count(*) from utilizatori) = 3, 'superadminul trebuie să vadă toate conturile';
+  assert (select count(*) from utilizatori) = 3 + current_setting('test.conturi_existente')::int,
+    'superadminul trebuie să vadă toate conturile';
   assert (select count(*) from rezultate) = 0, 'superadminul nu trebuie să vadă rezultate';
   assert (select count(*) from pacienti) = 0, 'superadminul nu trebuie să vadă pacienți';
   update utilizatori set stare = 'blocat' where id = '00000000-0000-0000-0000-00000000000b';
@@ -109,7 +137,32 @@ begin
   end;
 end $$;
 
+-- Un rezultat finalizat nu se poate șterge; doar ciornele.
+do $$
+declare n integer;
+begin
+  delete from rezultate;
+  get diagnostics n = row_count;
+  assert n = 0, 'un rezultat finalizat nu trebuie să poată fi șters';
+end $$;
+
 reset role;
+
+-- Orice tabel din schema public are securitatea la nivel de rând activată și forțată.
+-- Singura excepție e evidența migrărilor, pe care rolurile aplicației nu o pot nici citi.
+do $$
+declare lipsa text;
+begin
+  select string_agg(c.relname, ', ') into lipsa
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relname <> 'migrari_aplicate'
+    and not (c.relrowsecurity and c.relforcerowsecurity);
+  assert lipsa is null, 'tabele fără securitate la nivel de rând forțată: ' || lipsa;
+  assert not has_table_privilege('iuvo_app', 'migrari_aplicate', 'select')
+     and not has_table_privilege('iuvo_auth', 'migrari_aplicate', 'select'),
+    'rolurile aplicației nu trebuie să vadă evidența migrărilor';
+end $$;
+
 rollback;
 
 \echo 'Testul de izolare a trecut.'

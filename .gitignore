@@ -14,3 +14,18 @@ node_modules/
 .next/
 dist/
 coverage/
+next-env.d.ts
+*.tsbuildinfo
+.impeccable/
+
+# Unelte locale, capturi și fișiere temporare
+.claude/
+.agents/
+__pycache__/
+*.pyc
+*.log
+.vercel/
+.wrangler/
+*.dump
+*.bak
+.captura-*.mjs

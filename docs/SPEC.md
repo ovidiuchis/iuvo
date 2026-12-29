@@ -29,11 +29,11 @@ Pagini simple de listă, cu adăugare, redenumire și arhivare, pentru: spitale,
 ### 1.3 Șabloane
 
 - Listă filtrabilă pe modalitate (IRM, CT, US, RX), regiune și etichete, cu căutare.
-- Un șablon are: modalitate, regiune, contrast, titlu, variantă (deosebește șabloanele cu același titlu), etichete libere (de exemplu „urgență”), text, checklist, referințe atașate.
+- Un șablon are: modalitate, regiune, contrast, titlu, variantă (deosebește șabloanele cu același titlu), etichete libere (de exemplu „urgență”), text, checklist, referințe atașate (amânate, vezi mai jos).
 - Textul se scrie în formatul din `TEMPLATE-FORMAT.md`. Editorul de șablon arată alături cum va apărea în redactare.
 - Checklist-ul e o listă ordonată de puncte, editabilă. În această etapă se afișează ca listă separată, nu legată de paragrafe.
 - Orice salvare care schimbă textul sau checklist-ul creează o versiune nouă. Rezultatele existente rămân legate de versiunea lor.
-- Referințele sunt note în Markdown (clasificări, tabele), atașabile la mai multe șabloane.
+- **Amânat:** referințele sunt note în Markdown (clasificări, tabele), atașabile la mai multe șabloane. Nu se construiesc deocamdată (vezi `DECIZII.md`); tabelele rămân în schemă.
 
 ### 1.4 Redactare
 
@@ -65,7 +65,7 @@ Ecranul principal. Reper vizual: mockup-ul „Redactare – checklist separat”
 - **Checklist**: puncte de bifat, bară de progres, „Bifează tot”.
 - **Măsurători**: tabel cu eticheta leziunii, valoarea anterioară (din ultima examinare a aceluiași pacient cu aceeași etichetă) și valoarea actuală, cu mențiunea „egal”, „crescut”, „scăzut” sau „de completat”. Medicul adaugă măsurători manual; în această etapă nu se extrag automat din text.
 - **Examinarea anterioară**: ultima examinare a aceluiași pacient (dată, tip, medic, concluzia), cu „Deschide alături”, care arată textul complet lângă editor.
-- **Referințe pentru șablon**.
+- **Referințe pentru șablon** (amânat, odată cu referințele din 1.3).
 
 **Jos**: categoria de patologie (opțională).
 

@@ -2,7 +2,7 @@
 
 Instrument de lucru pentru medicul radiolog: redactarea rezultatelor pornind de la șabloanele proprii, verificarea lor și revizia după medicul coordonator.
 
-Proiectul e în faza de pornire: există specificația și schema bazei de date, încă nu există cod de aplicație.
+Stadiu: etapa 1 în lucru. Există structura aplicației, baza de date cu migrarea de autentificare și conturile cu aprobare. Comenzile sunt în `CLAUDE.md`.
 
 - `CLAUDE.md`: regulile de lucru în acest repository.
 - `docs/PRODUCT.md`: ce este produsul și pentru cine.

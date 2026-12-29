@@ -12,7 +12,7 @@ Citește întâi, în ordine: `docs/PRODUCT.md`, `docs/SPEC.md`, `docs/TEMPLATE-
 - **Utilizatorul curent se setează pe fiecare tranzacție**: `select set_config('app.user_id', $1, true)`. Niciodată la nivel de sesiune, fiindcă conexiunile trec printr-un pooler.
 - **`db/test_izolare.sql` trebuie să treacă** după orice schimbare de schemă.
 - **Textul finalizat al unui rezultat nu se modifică.** Schimbările ulterioare sunt revizii.
-- **Nimic nu se șterge fizic** din rezultate, pacienți, șabloane, revizii. Se arhivează.
+- **Nimic nu se șterge fizic** din rezultate, pacienți, șabloane, revizii. Se arhivează. Singura excepție, cerută de proprietar: o **ciornă** nefinalizată se poate șterge; după finalizare nu mai e posibil, iar regula e impusă în baza de date (politica `doar_ciornele_se_sterg`).
 - **Aplicația nu sugerează diagnostice și nu interpretează imagini.** Asamblează și verifică text; medicul decide.
 
 ## Tehnologii
@@ -34,14 +34,49 @@ Dacă o alegere de mai sus se dovedește nepotrivită, oprește-te și explică 
 
 ## Comenzi
 
-Proiectul nu are încă cod. La prima etapă, completează aici comenzile reale pentru: instalare, pornire locală, teste, verificare de tipuri, rularea schemei și a testului de izolare.
+Mediul se configurează în `.env.local`, după modelul din `.env.example` (trei adrese de conexiune: proprietar, `iuvo_app`, `iuvo_auth`).
 
-Testul de izolare, pe o bază de date locală cu schema încărcată:
+```
+npm install                 # instalare
+npm run db:init             # schema (dacă baza e goală), migrările, parolele rolurilor
+npm run db:migrari          # doar migrările noi din db/migrari/
+npm run db:test-izolare     # db/test_izolare.sql
+npm run dev                 # pornire locală, http://localhost:3000
+npm test                    # teste de integrare, DOAR pe baza de test din .env.test
+npm run db:test:init        # schema și migrările pe baza de test
+npm run typecheck           # verificare de tipuri
+npm run superadmin -- <email>   # face superadmin un cont deja înregistrat
+```
+
+Comenzile `db:*` și `superadmin` folosesc rolul proprietar și nu cer `psql`. Cu `psql`, echivalentul e:
 
 ```
 psql -v ON_ERROR_STOP=1 -f db/schema.sql
+psql -v ON_ERROR_STOP=1 -f db/migrari/001_autentificare.sql
 psql -v ON_ERROR_STOP=1 -f db/test_izolare.sql
 ```
+
+Sunt două baze, în proiecte Neon separate: `.env.local` duce la baza cu date reale (`iuvo-app`), `.env.test` la cea de test (`iuvo-test`), fără date reale. Testele creează conturi pe domeniul `test.invalid` și le șterg la final cu rolul proprietar; citesc numai `.env.test` și refuză să pornească fără `IUVO_BAZA_DE_TEST=da`. O migrare nouă se aplică pe amândouă (`npm run db:migrari` și `npm run db:test:init`). Verificările în browser cu conturi de probă se fac tot pe baza de test.
+
+## Structura codului
+
+- `src/lib/db.ts`: `cuUtilizator`, singura cale către datele unui cont (tranzacție cu `iuvo_app` și `app.user_id` setat local). Refuză conturile neaprobate.
+- `src/lib/auth.ts`: Better Auth, pe conexiunea `iuvo_auth`. `src/lib/sesiune.ts`: `cereAprobat` și `cereSuperadmin`, de apelat în fiecare pagină și acțiune de server.
+- `src/lib/conturi.ts`: aprobarea conturilor și datele de pornire.
+- `src/lib/domeniu.ts`: constantele și tipurile de domeniu (modalități, contrast, tipuri de nomenclator) care pot fi importate și din componente de client. Modulele care importă `pg` nu se importă în client.
+- `src/lib/nomenclatoare.ts`: listare, salvare, arhivare pentru spitale, medici coordonatori, regiuni, categorii de patologie, prescurtări, fragmente. `src/lib/sabloane.ts`: șabloane și versiunile lor (versiune nouă doar când se schimbă textul sau checklist-ul).
+- `src/lib/format-sablon.ts`: analizorul formatului din `docs/TEMPLATE-FORMAT.md`, funcție pură, fără dependențe; îl folosesc editorul de șabloane și pornirea unui rezultat.
+- `src/lib/statistici.ts`: agregările din SPEC 3.1 (`calculeazaStatistici`), toate în SQL prin `cuUtilizator`; regulile de numărare sunt în comentariul de la începutul fișierului. Pagina e `src/app/(app)/statistici`, cu `FiltreStatistici` și `GrupeStatistici` din `src/components`.
+- `src/lib/sesiune-zilei.ts`: sesiunea zilei (spital și medic curent din `setari_user`, numărul de rezultate de azi). `src/lib/pacienti.ts`: căutarea și găsirea-sau-crearea pacientului. `src/lib/rezultate.ts`: pornirea unei ciorne din șablon, salvarea ei, finalizarea, examinarea anterioară, frazele pentru completare. `src/lib/masuratori.ts`: măsurătorile unui rezultat, cu valoarea anterioară.
+- `src/lib/text-rezultat.ts`: funcții pure pentru textul rezultatului (text de pornire din șablon, `corpFinal` = ce devine `text_final`, `textDeCopiat` = titlu + rând liber + `text_final`, opririle pentru Tab, citirea dimensiunilor). Se importă și în client, ca browserul și serverul să calculeze la fel.
+- `src/app/(app)/redactare` (pornire, `[id]` = ciorna; un rezultat încheiat trimite la `/istoric/[id]`, `actiuni.ts`) și `src/app/(app)/sesiune`. Componente: `PornireRezultat`, `CampPacient`, `EditorRezultat` (antet, date, salvare automată, panoul din dreapta), `EditorText` (câmpul de text cu stratul desenat peste el), `FormularSesiune`, `CardSesiune`.
+- `src/lib/copiere.ts`: setările de copiere (fonturi, mărimi, spațieri) și `htmlDeCopiat`, funcție pură care face HTML-ul pus în clipboard; se importă și în client. `src/lib/setari-copiere.ts`: citirea și salvarea lor în `setari_user`. `src/components/copiere.ts`: `copiazaRezultatul`, singurul loc care scrie un rezultat în clipboard (text simplu și, dacă e ales un font, HTML). Pagina e `src/app/(app)/setari`, cu `SetariCopiere`.
+- `src/lib/erori.ts`: `EroareValidare` (mesaj în română, de arătat utilizatorului) și recunoașterea încălcărilor de unicitate.
+- `src/lib/test-utilitare.ts`: `mediuDeTest()` pentru testele de integrare: conturi `@test.invalid` cu o serie proprie, șterse la final împreună cu tot ce au creat. Când apare un tabel nou de date, se adaugă în lista `TABELE`.
+- `src/app/(app)/nomenclatoare` și `src/app/(app)/sabloane`: paginile și acțiunile de server (`actiuni.ts`); formularele sunt componente de client din `src/components` care apelează acțiunile direct, ca să nu se golească câmpurile după trimitere.
+- `src/lib/istoric.ts`: lista filtrată pe server (`listeazaIstoric`, pagini de 50), opțiunile de filtru, reviziile unui rezultat (`completariRezultat`), adăugarea reviziei lipite (`adaugaRevizie`, cu `src/lib/comparatie.ts` pentru diferențe) și „Fă ca la cazul acesta” (`pornesteCaLaCaz`). `src/app/(app)/istoric`: lista (`ListaIstoric`) și pagina unui rezultat (`FisaRezultat`), singurul ecran al unui rezultat încheiat: aici trimite și redactarea după finalizare.
+- `src/lib/ajutor.ts`: ajutorul contextual, pe adrese (text simplu; `cod` și `[[Tastă]]` ca marcaje). `src/components/Ajutor.tsx`: butonul din meniu și panoul din dreapta, puse o singură dată în `(app)/layout.tsx`. O pagină nouă primește o intrare aici (`ajutor.test.ts` pică altfel); un ecran schimbat își schimbă și intrarea.
+- `src/app/(public)`: autentificare și înregistrare. `src/app/(app)`: aplicația, în spatele aprobării.
 
 ## Cum se lucrează
 
