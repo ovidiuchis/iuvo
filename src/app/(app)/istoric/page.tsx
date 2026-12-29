@@ -2,7 +2,7 @@ import { ListaIstoric } from '@/components/ListaIstoric';
 import { listeazaIstoric, optiuniIstoric, type FiltreIstoric } from '@/lib/istoric';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Istoric · Iuvo' };
+export const metadata = { title: 'Istoric · iuvo' };
 
 export default async function Istoric({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const utilizator = await cereAprobat();

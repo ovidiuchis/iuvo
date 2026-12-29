@@ -7,8 +7,8 @@ import { amFolositFragmentul, finalizeaza, salveazaCiornaAici, salveazaMasuratoa
 import { dataRo, faraDiacritice, NUME_CONTRAST } from '@/lib/domeniu';
 import type { RandMasuratoare } from '@/lib/masuratori';
 import type { DateCiorna, ExaminareAnterioara, Fragment as FragmentDeInserat, Fraza, Rezultat } from '@/lib/rezultate';
-import { comparaDimensiuni, eticheteCerute, mesajLipsa, scrieDimensiuni, textDeCopiat, textFinalDin } from '@/lib/text-rezultat';
-import type { SetariCopiere } from '@/lib/copiere';
+import { comparaDimensiuni, eticheteCerute, mesajLipsa, scrieDimensiuni, textFinalDin } from '@/lib/text-rezultat';
+import { dateDeCopiat, type SetariCopiere } from '@/lib/copiere';
 import { CampPacient, type PacientAles } from './CampPacient';
 import { copiazaRezultatul } from './copiere';
 import { EditorText, type ManerEditor } from './EditorText';
@@ -24,7 +24,7 @@ type Proprietati = {
   eu: string;
   /** Id-ul contului: copia locală a ciornei e a lui și nu se arată altcuiva pe același calculator. */
   cont: string;
-  /** Fontul și formatările cu care pleacă textul în clipboard. */
+  /** Șablonul de export, fontul și formatările cu care pleacă rezultatul în clipboard. */
   copiere: SetariCopiere;
 };
 
@@ -207,11 +207,23 @@ export function EditorRezultat({ rezultat, fraze, fragmente, categorii, masurato
       butonFinalizare.current?.focus();
       return;
     }
-    const deCopiat = textDeCopiat(rezultat.titlu, final.text);
+    // Ce se copiază se compune din ce e acum pe ecran, după șablonul de export din setări.
+    const deCopiat = (textFinal: string) =>
+      dateDeCopiat({
+        pacient: pacient.nume,
+        data_examinarii: examinare,
+        data_interpretarii: interpretare,
+        diagnostic_trimitere: diagnostic,
+        titlu: rezultat.titlu,
+        text_final: textFinal,
+        spital: rezultat.spital,
+        medic: rezultat.medic,
+        eu,
+      });
     oprit.current = true;
     setStare('finalizeaza');
     // Copierea pornește în aceeași apăsare de tastă, cât browserul o mai permite.
-    let copiat = await copiazaRezultatul(deCopiat, copiere);
+    let copiat = await copiazaRezultatul(deCopiat(final.text), copiere);
     while (inLucru.current) await new Promise((r) => setTimeout(r, 50));
     const r = await finalizeaza(rezultat.id, date.current).catch(() => ({ eroare: 'Nu am putut finaliza. Verifică legătura și încearcă din nou.' }));
     if (r.eroare !== undefined) {
@@ -222,7 +234,7 @@ export function EditorRezultat({ rezultat, fraze, fragmente, categorii, masurato
       return;
     }
     // Ce e în clipboard trebuie să fie exact textul fixat pe server.
-    if (r.text !== deCopiat) copiat = await copiazaRezultatul(r.text, copiere);
+    if (r.text_final !== final.text) copiat = await copiazaRezultatul(deCopiat(r.text_final), copiere);
     localStorage.removeItem(cheieLocala(rezultat.id));
     router.replace(`/istoric/${rezultat.id}?copiat=${copiat ? 1 : 0}`);
     router.refresh();

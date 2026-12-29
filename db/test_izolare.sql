@@ -115,6 +115,50 @@ begin
     'superadminul trebuie să poată bloca un cont';
 end $$;
 
+-- Jurnalul: fiecare cont îl vede pe al lui; superadminul îl vede pe tot și șterge doar ce e mai vechi de 12 luni.
+select set_config('app.user_id', '00000000-0000-0000-0000-00000000000a', true);
+insert into audit_log (user_id, actiune, tinta) values (app_uid(), 'rezultat.deschis', 'rezultate:30000000-0000-0000-0000-00000000000a');
+insert into audit_log (user_id, actiune, la) values (app_uid(), 'rezultat.copiat', now() - interval '13 months');
+
+select set_config('app.user_id', '00000000-0000-0000-0000-00000000000b', true);
+do $$
+declare n integer;
+begin
+  assert (select count(*) from audit_log) = 0, 'B nu trebuie să vadă jurnalul lui A';
+  delete from audit_log;
+  get diagnostics n = row_count;
+  assert n = 0, 'un medic nu trebuie să poată șterge din jurnal';
+end $$;
+
+select set_config('app.user_id', '00000000-0000-0000-0000-00000000000a', true);
+do $$
+declare n integer;
+begin
+  assert (select count(*) from audit_log) = 2, 'A trebuie să își vadă jurnalul';
+  delete from audit_log;
+  get diagnostics n = row_count;
+  assert n = 0, 'un medic nu își poate șterge nici propriul jurnal';
+end $$;
+
+select set_config('app.user_id', '00000000-0000-0000-0000-0000000000ff', true);
+do $$
+declare n integer;
+begin
+  assert (select count(*) from audit_log where user_id = '00000000-0000-0000-0000-00000000000a') = 2,
+    'superadminul trebuie să vadă jurnalul tuturor conturilor';
+  delete from audit_log where user_id = '00000000-0000-0000-0000-00000000000a';
+  get diagnostics n = row_count;
+  assert n = 1, 'din jurnal se șterge doar ce e mai vechi de 12 luni';
+  assert (select count(*) from audit_log where user_id = '00000000-0000-0000-0000-00000000000a') = 1,
+    'intrarea recentă trebuie să rămână';
+  assert (select count(*) from rezultate) = 0, 'citirea jurnalului nu deschide rezultatele';
+  begin
+    update audit_log set actiune = 'altceva';
+    assert false, 'jurnalul nu se modifică';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
 -- Fără utilizator setat, nu se vede nimic.
 select set_config('app.user_id', '', true);
 

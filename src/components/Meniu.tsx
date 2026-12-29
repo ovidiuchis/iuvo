@@ -12,7 +12,8 @@ const PICTOGRAME: Record<string, string> = {
   '/nomenclatoare': 'M4 6h16M4 12h16M4 18h10',
   '/setari': 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
   '/conturi': 'M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 8v6M22 11h-6',
-  '/despre': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',
+  '/jurnal': 'M12 3l7 3v6c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6zM9 12l2 2 4-4',
+  '/despre':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',
 };
 
 const PAGINI = [
@@ -27,11 +28,11 @@ const ADMINISTRARE = [
   ['/nomenclatoare', 'Nomenclatoare'],
   ['/setari', 'Setări'],
 ];
-const DESPRE = ['/despre', 'Despre Iuvo'];
+const DESPRE = ['/despre', 'Despre iuvo'];
 
 export function Meniu({ superadmin, secundar = false }: { superadmin: boolean; secundar?: boolean }) {
   const cale = usePathname();
-  const pagini = secundar ? [...ADMINISTRARE, ...(superadmin ? [['/conturi', 'Conturi']] : []), DESPRE] : PAGINI;
+  const pagini = secundar ? [...ADMINISTRARE, ...(superadmin ? [['/conturi', 'Conturi'], ['/jurnal', 'Jurnal']] : []), DESPRE] : PAGINI;
   return (
     <nav aria-label={secundar ? 'Administrare' : 'Meniu principal'} className={secundar ? 'meniu-secundar' : undefined}>
       {pagini.map(([href, nume]) => (

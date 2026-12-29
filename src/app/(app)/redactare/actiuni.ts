@@ -7,7 +7,6 @@ import { listeazaMasuratori, salveazaMasuratoare, stergeMasuratoare, type RandMa
 import { cautaPacienti, type DatePacient, type PacientGasit } from '@/lib/pacienti';
 import { finalizeazaRezultat, numaraFolosirea, pornesteRezultat, salveazaCiorna, stergeCiorna, type DateCiorna } from '@/lib/rezultate';
 import { cereAprobat, utilizatorCurent } from '@/lib/sesiune';
-import { textDeCopiat } from '@/lib/text-rezultat';
 
 type CuEroare<T> = ({ eroare?: undefined } & T) | { eroare: string };
 
@@ -58,13 +57,13 @@ export async function salveazaCiornaAici(id: string, date: DateCiorna) {
   });
 }
 
-/** Salvează ce e pe ecran, fixează textul final și întoarce exact ce trebuie să fie în clipboard. */
+/** Salvează ce e pe ecran, fixează textul final și îl întoarce, ca browserul să copieze exact ce s-a fixat. */
 export async function finalizeaza(id: string, date: DateCiorna) {
   const utilizator = await cereAprobat();
   const r = await cuEroare(async () => {
     await salveazaCiorna(utilizator, String(id), ciornaCurata(date));
     const f = await finalizeazaRezultat(utilizator, String(id));
-    return { text: textDeCopiat(f.titlu, f.text_final) };
+    return { text_final: f.text_final };
   });
   if (r.eroare === undefined) revalidatePath('/', 'layout');
   return r;

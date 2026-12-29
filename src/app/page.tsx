@@ -13,15 +13,15 @@ const ADRESA = process.env.NEXT_PUBLIC_ADRESA_SITE ?? (process.env.NODE_ENV === 
 export const metadata: Metadata = {
   metadataBase: new URL(ADRESA),
   alternates: { canonical: '/' },
-  title: 'Iuvo · Rezultate radiologice scrise din șabloanele tale',
+  title: 'iuvo · Rezultate radiologice scrise din șabloanele tale',
   description: DESCRIERE,
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     url: '/',
     locale: 'ro_RO',
-    siteName: 'Iuvo',
-    title: 'Iuvo · Rezultate radiologice scrise din șabloanele tale',
+    siteName: 'iuvo',
+    title: 'iuvo · Rezultate radiologice scrise din șabloanele tale',
     description: DESCRIERE,
   },
 };

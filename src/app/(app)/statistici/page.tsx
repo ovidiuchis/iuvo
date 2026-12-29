@@ -5,7 +5,7 @@ import { procent } from '@/lib/domeniu';
 import { cereAprobat } from '@/lib/sesiune';
 import { calculeazaStatistici, capetePerioada, optiuniStatistici, PERIOADE, type Interval, type Pas, type Perioada } from '@/lib/statistici';
 
-export const metadata = { title: 'Statistici · Iuvo' };
+export const metadata = { title: 'Statistici · iuvo' };
 
 type Cautare = { perioada?: string; de?: string; pana?: string; modalitate?: string; spital?: string; medic?: string };
 

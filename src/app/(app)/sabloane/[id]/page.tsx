@@ -3,7 +3,7 @@ import { EditorSablon } from '@/components/EditorSablon';
 import { citesteSablon, optiuniSabloane } from '@/lib/sabloane';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Șablon · Iuvo' };
+export const metadata = { title: 'Șablon · iuvo' };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

@@ -64,7 +64,7 @@ const DATE: [string, string][] = [
   ],
   [
     'Nicio legătură cu sistemul spitalului',
-    'Iuvo nu se conectează la sistemele spitalelor. Textul ajunge acolo doar prin copiere, făcută de tine.',
+    'iuvo nu se conectează la sistemele spitalelor. Textul ajunge acolo doar prin copiere, făcută de tine.',
   ],
 ];
 
@@ -94,7 +94,7 @@ export function Prezentare() {
           </h1>
           <div className="prez-teza">
             <p className="prez-intro">
-              Iuvo e unealta de lucru a medicului radiolog. Scrii rezultatul pornind de la șabloanele tale, îl copiezi
+              iuvo e unealta de lucru a medicului radiolog. Scrii rezultatul pornind de la șabloanele tale, îl copiezi
               în sistemul spitalului, apoi adaugi revizia medicului coordonator și vezi ce s-a schimbat.
             </p>
             <div>
@@ -126,7 +126,7 @@ export function Prezentare() {
               ))}
             </ol>
           </div>
-          <p className="prez-legenda">Foaie de exemplu, cu text inventat. În dreapta, ce face Iuvo în acel loc.</p>
+          <p className="prez-legenda">Foaie de exemplu, cu text inventat. În dreapta, ce face iuvo în acel loc.</p>
         </section>
 
         <section className="prez-sectiune" aria-labelledby="prez-cine">
@@ -137,14 +137,14 @@ export function Prezentare() {
               coordonatori, în mai multe spitale, și care tastează, nu dictează.
             </p>
             <p>
-              Iuvo ține locul fișierelor Word în care stau azi șabloanele și rezultatele. E personal și nu depinde de
+              iuvo ține locul fișierelor Word în care stau azi șabloanele și rezultatele. E personal și nu depinde de
               spital: cuvintele tale, șabloanele tale, tot ce repeți poți schimba singur.
             </p>
           </div>
         </section>
 
         <section className="prez-limita" aria-labelledby="prez-nu">
-          <h2 id="prez-nu">Iuvo nu pune diagnostice și nu interpretează imagini.</h2>
+          <h2 id="prez-nu">iuvo nu pune diagnostice și nu interpretează imagini.</h2>
           <p>
             Asamblează text și ține evidența lui. Nu îți propune ce să scrii despre un pacient și nu se uită la nicio
             imagine. Ce vezi, ce scrii și ce semnezi hotărăști tu.

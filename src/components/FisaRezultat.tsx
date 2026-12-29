@@ -9,7 +9,7 @@ import type { Completari, Diferenta } from '@/lib/istoric';
 import type { RandMasuratoare } from '@/lib/masuratori';
 import type { Rezultat } from '@/lib/rezultate';
 import { comparaDimensiuni, scrieDimensiuni, textDeCopiat } from '@/lib/text-rezultat';
-import type { SetariCopiere } from '@/lib/copiere';
+import { dateDeCopiat, type SetariCopiere } from '@/lib/copiere';
 import { CampPacient, type PacientAles } from './CampPacient';
 import { copiazaRezultatul } from './copiere';
 import { Segmente } from './Segmente';
@@ -44,14 +44,17 @@ export function FisaRezultat({
   masuratori,
   copiat = null,
   copiere,
+  eu,
   deschideRevizia = false,
 }: {
   rezultat: Rezultat;
   completari: Completari;
   masuratori: RandMasuratoare[];
   copiat?: boolean | null;
-  /** Fontul și formatările cu care pleacă textul în clipboard. */
+  /** Șablonul de export, fontul și formatările cu care pleacă rezultatul în clipboard. */
   copiere: SetariCopiere;
+  /** Numele medicului care a scris rezultatul, pentru marcajul {{eu}} din șablonul de export. */
+  eu: string;
   /** Venit din lista istoricului prin „Adaugă revizia”: câmpul de revizie e deja deschis. */
   deschideRevizia?: boolean;
 }) {
@@ -81,7 +84,8 @@ export function FisaRezultat({
   }, [proaspatFinalizat]);
 
   const revizie = completari.revizii.find((v) => v.numar === numarRevizie);
-  const deCopiat = textDeCopiat(r.titlu, r.text_final ?? '');
+  // Pe ecran: titlul și textul final. În clipboard ajunge ce compune șablonul de export din setări.
+  const textAfisat = textDeCopiat(r.titlu, r.text_final ?? '');
   const numar = (tip: Diferenta['tip']) => revizie?.diferente.filter((d) => d.tip === tip).length ?? 0;
 
   // Esc închide formularul „Fă ca la cazul acesta” și întoarce focusul pe buton.
@@ -172,7 +176,7 @@ export function FisaRezultat({
             type="button"
             className="buton"
             onClick={async () => {
-              const reusit = await copiazaRezultatul(deCopiat, copiere);
+              const reusit = await copiazaRezultatul(dateDeCopiat({ ...r, eu }), copiere);
               if (reusit) void amCopiatRezultatul(r.id).catch(() => {});
               setMesaj(reusit ? 'Copiat.' : 'Browserul nu a lăsat copierea. Selectează textul și copiază-l de mână.');
             }}
@@ -375,7 +379,7 @@ export function FisaRezultat({
             />
           ) : (
             <div className="coloana-corp text-rezultat text-fisa" tabIndex={0}>
-              {text === 'revizie' && revizie ? revizie.text : deCopiat}
+              {text === 'revizie' && revizie ? revizie.text : textAfisat}
             </div>
           )}
         </section>

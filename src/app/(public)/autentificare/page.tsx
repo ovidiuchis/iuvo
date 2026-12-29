@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { FormularCont } from '@/components/FormularCont';
 import { utilizatorCurent } from '@/lib/sesiune';
 
-export const metadata = { title: 'Intră în cont · Iuvo' };
+export const metadata = { title: 'Intră în cont · iuvo' };
 
 export default async function Autentificare() {
   if (await utilizatorCurent()) redirect('/');

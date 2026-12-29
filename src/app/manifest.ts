@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next';
 // Pictogramele vin din brand/ (vezi brand/README.md); copiile servite stau în public/.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Iuvo',
-    short_name: 'Iuvo',
+    name: 'iuvo',
+    short_name: 'iuvo',
     lang: 'ro',
     start_url: '/',
     display: 'standalone',

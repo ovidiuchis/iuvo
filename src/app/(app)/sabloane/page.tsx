@@ -3,7 +3,7 @@ import { ListaSabloane } from '@/components/ListaSabloane';
 import { listeazaSabloane } from '@/lib/sabloane';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Șabloane · Iuvo' };
+export const metadata = { title: 'Șabloane · iuvo' };
 
 type Cautare = { q?: string; modalitate?: string; regiune?: string; eticheta?: string; arhivate?: string };
 

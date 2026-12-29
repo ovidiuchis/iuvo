@@ -3,7 +3,7 @@ import { listeazaConturi } from '@/lib/conturi';
 import { cereSuperadmin } from '@/lib/sesiune';
 import { seteazaStareaContului } from '../actiuni';
 
-export const metadata = { title: 'Conturi · Iuvo' };
+export const metadata = { title: 'Conturi · iuvo' };
 
 const STARI = { in_asteptare: 'În așteptare', aprobat: 'Aprobat', blocat: 'Blocat' };
 const data = new Intl.DateTimeFormat('ro-RO', { dateStyle: 'medium', timeZone: 'Europe/Bucharest' });

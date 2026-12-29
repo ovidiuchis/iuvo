@@ -151,7 +151,7 @@ const CIORNA: PaginaAjutor = {
       titlu: 'Finalizarea și ștergerea',
       puncte: [
         '„Finalizează” cere o confirmare pe rândul de sub titlu. După confirmare ajungi la pagina rezultatului, în Istoric.',
-        'Ce se copiază: titlul examinării, un rând liber, apoi textul. Fontul și mărimea le alegi în Setări.',
+        'Ce se copiază hotărăște șablonul de export din Setări: implicit pacientul, datele, diagnosticul de trimitere, titlul examinării și textul. Tot acolo alegi fontul și mărimea.',
         '„Șterge ciorna” șterge definitiv textul și măsurătorile ei. Merge doar cât rezultatul e ciornă. Pacientul rămâne.',
       ],
     },
@@ -239,8 +239,8 @@ const FISA: PaginaAjutor = {
     {
       titlu: 'Copiază',
       text: [
-        'Pune în clipboard titlul examinării, un rând liber și textul. Dacă browserul nu lasă copierea, selectezi textul și îl copiezi de mână.',
-        'Fontul și mărimea cu care ajunge textul le alegi în Setări.',
+        'Pune în clipboard rezultatul compus după șablonul de export din Setări: implicit pacientul, datele, diagnosticul de trimitere, titlul examinării și textul. Dacă browserul nu lasă copierea, selectezi textul și îl copiezi de mână.',
+        'Șablonul, fontul și mărimea le alegi în Setări. Textul rezultatului rămâne cel finalizat, oricum ar arăta șablonul.',
       ],
     },
     {
@@ -520,29 +520,68 @@ const STATISTICI: PaginaAjutor = {
 const SETARI: PaginaAjutor = {
   titlu: 'Setări',
   peScurt: [
-    'Aici alegi cum arată textul unui rezultat când îl lipești în Word sau în sistemul spitalului.',
-    'Fiecare alegere se salvează pe loc, pentru contul tău. În dreapta vezi imediat cum arată.',
+    'Aici alegi ce se copiază dintr-un rezultat și cum arată când îl lipești în Word sau în sistemul spitalului.',
+    'Fiecare alegere se salvează pe loc, pentru contul tău. În dreapta, sub șablon, vezi imediat cum arată, cu date inventate.',
     'Setările se folosesc la finalizare și la „Copiază” din pagina unui rezultat.',
   ],
   sectiuni: [
     {
+      titlu: 'Șablonul de export',
+      text: [
+        'E textul care ajunge în clipboard la finalizare și la „Copiază”. Marcajele se înlocuiesc cu datele rezultatului; orice alt text scris de tine se copiază întocmai.',
+        'Se salvează singur, la scurt timp după ce te oprești din scris. Textul finalizat al rezultatului nu se schimbă: șablonul hotărăște doar ce se copiază în jurul lui.',
+      ],
+      tabel: {
+        cap: ['Marcaj', 'Ce pune'],
+        randuri: [
+          ['`{{pacient}}`', 'numele pacientului'],
+          ['`{{dataex}}`', 'data examinării, zz.ll.aaaa'],
+          ['`{{datain}}`', 'data interpretării, zz.ll.aaaa'],
+          ['`{{diagnostic}}`', 'diagnosticul de trimitere'],
+          ['`{{sablon}}`', 'titlul examinării'],
+          ['`{{rezultat}}`', 'textul rezultatului, pe toate rândurile lui'],
+          ['`{{eu}}`', 'numele tău'],
+          ['`{{spital}}`', 'spitalul rezultatului'],
+          ['`{{medic}}`', 'medicul coordonator'],
+        ],
+      },
+      exemplu: '**{{pacient}}**\n{{dataex}}/{{datain}}\n\nDg de trimitere: {{diagnostic}}\n\n**{{sablon}}**\n\n{{rezultat}}',
+      dupa: [
+        'Un clic pe un marcaj din lista de sub câmp îl scrie la cursor.',
+        'Un rând ale cărui marcaje sunt toate goale nu se copiază. De exemplu, fără diagnostic de trimitere, rândul „Dg de trimitere” lipsește, iar rândul liber de lângă el nu rămâne dublat.',
+        'Un marcaj necunoscut sau scris pe jumătate e semnalat sub câmp, iar șablonul nu se salvează: până îl corectezi, se folosește cel de dinainte.',
+        'Fără `{{rezultat}}` apare un avertisment, fiindcă textul rezultatului nu s-ar mai copia. Șablonul se salvează totuși.',
+        '„Revino la șablonul implicit” pune la loc șablonul de pornire.',
+      ],
+    },
+    {
+      titlu: 'Îngroșat și cursiv',
+      puncte: [
+        '`**text**` iese îngroșat, `_text_` iese cursiv. Le pui în jurul unui marcaj sau al unui text de pe același rând: `**{{sablon}}**`, `**Dg de trimitere: {{diagnostic}}**`.',
+        'În câmpul șablonului, [[Ctrl]]+[[B]] și [[Ctrl]]+[[I]] pun semnele în jurul selecției.',
+        'Semnele nu ajung în textul copiat. Îngroșarea se vede acolo unde se poate lipi text formatat (Word, de exemplu); un câmp care primește doar text ia rândurile fără ea.',
+        'Semnele se citesc doar din șablon. Un `**` sau un `_` din textul rezultatului rămâne ce e.',
+      ],
+    },
+    {
       titlu: 'Fontul',
       puncte: [
-        '„Fără formatare” copiază doar textul. La lipire ia fontul și mărimea documentului în care ajunge.',
+        '„Fără formatare” nu impune niciun font: la lipire, textul ia fontul și mărimea documentului în care ajunge.',
+        'Dacă șablonul nu are îngroșări sau cursive, cu „Fără formatare” se copiază doar text. Dacă are, se copiază și varianta formatată, tot fără font: rămân îngroșările, iar fontul e al documentului.',
         'Dacă alegi un font, textul se copiază cu acel aspect. Un câmp care primește doar text îl ia tot fără formatare.',
       ],
     },
     {
-      titlu: 'Mărimea, spațierea, titlul',
+      titlu: 'Mărimea și spațierea',
       puncte: [
         'Mărimea e în puncte, de la 9 la 14. Spațierea între rânduri: la un rând, 1,15 sau 1,5.',
-        '„Titlul examinării îngroșat” scrie cu litere groase primul rând, titlul.',
-        'Toate trei se aplică doar când ai ales un font.',
+        'Amândouă se aplică doar când ai ales un font.',
+        'Titlul examinării îngroșat nu mai e o bifă: îl scrii `**{{sablon}}**` în șablon. Dacă aveai bifa pusă și un font ales, șablonul tău îl are deja așa.',
       ],
     },
     {
       titlu: 'Proba',
-      text: ['„Copiază exemplul” pune în clipboard textul inventat din dreapta, cu setările alese. Lipește-l în Word sau în sistemul spitalului ca să vezi cum ajunge.'],
+      text: ['„Copiază exemplul” pune în clipboard exemplul inventat din dreapta, cu șablonul și setările alese. Lipește-l în Word sau în sistemul spitalului ca să vezi cum ajunge.'],
     },
   ],
 };
@@ -569,9 +608,42 @@ const CONTURI: PaginaAjutor = {
   ],
 };
 
+const JURNAL: PaginaAjutor = {
+  titlu: 'Jurnal',
+  peScurt: [
+    'Pagina superadminului: cine a intrat în aplicație, de unde, și ce s-a făcut cu rezultatele, în toate conturile.',
+    'Cele mai noi intrări sunt sus. Rândul de sub titlu spune câte autentificări au eșuat în ultimele 24 de ore.',
+  ],
+  sectiuni: [
+    {
+      titlu: 'Ce se scrie în jurnal',
+      puncte: [
+        'Autentificările reușite și eșuate și ieșirile din cont, cu adresa IP și browserul.',
+        'Finalizarea, deschiderea și copierea unui rezultat, marcarea ca verificat, adăugarea unei revizii, ștergerea unei ciorne.',
+        'Aprobarea și blocarea conturilor.',
+      ],
+    },
+    {
+      titlu: 'Filtrele',
+      puncte: [
+        '„Eșuate” arată doar parolele greșite. Multe la rând, de la aceeași adresă sau pe același cont, înseamnă că cineva încearcă parole.',
+        'Un clic pe o adresă IP din listă arată doar intrările de la ea. În câmpul „Adresa IP” poți scrie și doar începutul.',
+        '„Email necunoscut” arată încercările cu o adresă de email care nu are cont. Emailul încercat nu se păstrează.',
+      ],
+    },
+    {
+      titlu: 'Ce nu vezi de aici',
+      text: [
+        'Jurnalul ține doar identificatori. Un rezultat apare ca un cod scurt: vezi că a fost deschis și când, nu al cui pacient e și nici ce scrie în el.',
+        'Intrările mai vechi de 12 luni se șterg singure. Altfel nu se pot șterge și nu se pot modifica.',
+      ],
+    },
+  ],
+};
+
 const DESPRE: PaginaAjutor = {
-  titlu: 'Despre Iuvo',
-  peScurt: ['De unde vine numele și cine a făcut aplicația.', 'Ajutorul pentru fiecare ecran îl găsești pe ecranul respectiv, tot aici.'],
+  titlu: 'Despre iuvo',
+  peScurt: ['De unde vine numele și cine a făcut aplicația.', 'Spre final, „Ce s-a adăugat”: funcționalitățile noi, pe zile, cu cea mai nouă zi prima.', 'Ajutorul pentru fiecare ecran îl găsești pe ecranul respectiv, tot aici.'],
   sectiuni: [],
 };
 
@@ -599,6 +671,7 @@ const RUTE: [RegExp, PaginaAjutor][] = [
   [/^\/statistici/, STATISTICI],
   [/^\/setari/, SETARI],
   [/^\/conturi/, CONTURI],
+  [/^\/jurnal/, JURNAL],
   [/^\/despre/, DESPRE],
 ];
 

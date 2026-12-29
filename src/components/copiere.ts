@@ -1,15 +1,15 @@
 'use client';
 
-import { htmlDeCopiat, type SetariCopiere } from '@/lib/copiere';
+import { compuneCopierea, type DateCopiere, type SetariCopiere } from '@/lib/copiere';
 
 /**
- * Pune un rezultat în clipboard: textul simplu, neschimbat, și, dacă a fost ales un font, același text ca HTML
- * cu fontul, mărimea și formatările din setări. Programul în care lipești alege varianta pe care o înțelege.
- * `text` e ce compune `textDeCopiat`: titlul examinării, un rând liber, textul final.
- * Dacă browserul nu poate scrie și HTML, rămâne textul simplu. Întoarce false doar dacă nu s-a copiat nimic.
+ * Pune un rezultat în clipboard, compus după șablonul de export din setări: textul simplu și, dacă a fost ales
+ * un font sau șablonul are îngroșări ori cursive, același conținut ca HTML. Programul în care lipești alege
+ * varianta pe care o înțelege. Dacă browserul nu poate scrie și HTML, rămâne textul simplu.
+ * Întoarce false doar dacă nu s-a copiat nimic.
  */
-export async function copiazaRezultatul(text: string, setari: SetariCopiere): Promise<boolean> {
-  const html = htmlDeCopiat(text, setari);
+export async function copiazaRezultatul(date: DateCopiere, setari: SetariCopiere): Promise<boolean> {
+  const { text, html } = compuneCopierea(date, setari);
   if (html && typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
     try {
       await navigator.clipboard.write([

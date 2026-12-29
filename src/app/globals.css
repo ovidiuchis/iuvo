@@ -738,44 +738,6 @@ td.actiuni .confirmare {
   margin: 0;
 }
 
-/* Conjugarea: formele în font monospațiat, ca într-un tabel de gramatică. */
-.conjugare {
-  width: auto;
-  margin: 24px 0 0 24px;
-}
-
-.conjugare caption {
-  padding-bottom: 8px;
-  color: var(--ink2);
-  font-size: 13px;
-  font-weight: 600;
-  text-align: left;
-}
-
-.conjugare th,
-.conjugare td {
-  height: auto;
-  padding: 3px 32px 3px 0;
-  border: 0;
-  background: none;
-  font-size: 14px;
-}
-
-.conjugare th {
-  color: var(--mute);
-  font-weight: 400;
-}
-
-.conjugare td[lang='la'] {
-  font-family: var(--mono);
-  font-feature-settings: normal;
-}
-
-.conjugare-eu td {
-  color: var(--acctext);
-  font-weight: 600;
-}
-
 .despre .despre-teza {
   margin: 0 0 20px;
   font-size: 26px;
@@ -783,6 +745,52 @@ td.actiuni .confirmare {
   line-height: 1.25;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* Noutățile pe zile: data în stânga, ce s-a adăugat în dreapta. */
+.noutati-zi {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 4px 16px;
+  margin-top: 20px;
+}
+
+.noutati-zi h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.noutati-zi ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.noutati-zi li {
+  margin-bottom: 6px;
+}
+
+.noutati-zi li::marker {
+  color: var(--mute);
+}
+
+.noutati details {
+  margin-top: 20px;
+}
+
+.noutati summary {
+  color: var(--ink2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .noutati-zi {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .despre-final {
@@ -817,10 +825,6 @@ td.actiuni .confirmare {
 
   .cuvant .sigla {
     height: 96px;
-  }
-
-  .conjugare {
-    margin-left: 0;
   }
 }
 
@@ -1334,6 +1338,14 @@ tr.rand-arhivat a {
   text-decoration: none;
 }
 
+/* Jurnal: adresa IP e un filtru la un clic, dar în listă rămâne text. */
+.panou.des td button.legatura {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.panou.des td button.legatura:hover,
+.panou.des td button.legatura:focus-visible,
 .panou.des td a:hover,
 .panou.des td a:focus-visible {
   color: var(--acctext);
@@ -3060,6 +3072,36 @@ span.linie-bara > span > span {
 
 .setari-proba .buton {
   flex: none;
+}
+
+/* Șablonul de export: marcaje și semne de formatare, deci font de lățime fixă. */
+textarea.sablon-export {
+  min-height: 176px;
+  font: 400 13px/1.6 var(--mono);
+  font-feature-settings: normal;
+}
+
+.marcaje-export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marcaje-export li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avertisment-sablon {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--warn);
+  color: var(--warnink);
+  font-size: 13px;
 }
 
 /* --------------------------------------------------------------------------

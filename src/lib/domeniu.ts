@@ -47,6 +47,30 @@ export const faraDiacritice = (s: string) =>
 
 export const NUME_STARE = { ciorna: 'Ciornă', finalizat: 'Finalizat', verificat: 'Verificat' } as const;
 
+/** Evenimentele din jurnalul de acces, cu numele arătat superadminului. */
+export const EVENIMENTE_JURNAL = {
+  autentificare: 'Autentificare',
+  'autentificare.esuata': 'Autentificare eșuată',
+  iesire: 'Ieșire din cont',
+  'rezultat.finalizat': 'Rezultat finalizat',
+  'rezultat.deschis': 'Rezultat deschis',
+  'rezultat.copiat': 'Rezultat copiat',
+  'rezultat.verificat': 'Rezultat marcat verificat',
+  'revizie.adaugata': 'Revizie adăugată',
+  'ciorna.stearsa': 'Ciornă ștearsă',
+  'cont.aprobat': 'Cont aprobat',
+  'cont.blocat': 'Cont blocat',
+} as const;
+
+/** Grupele după care se filtrează jurnalul. */
+export const GRUPE_JURNAL = {
+  esuate: ['autentificare.esuata'],
+  autentificari: ['autentificare', 'autentificare.esuata', 'iesire'],
+  rezultate: ['rezultat.finalizat', 'rezultat.deschis', 'rezultat.copiat', 'rezultat.verificat', 'revizie.adaugata', 'ciorna.stearsa'],
+  conturi: ['cont.aprobat', 'cont.blocat'],
+} as const;
+export type GrupaJurnal = keyof typeof GRUPE_JURNAL;
+
 /** Data așa cum o citește medicul: 2026-12-29 → 29.12.2026. */
 export const dataRo = (iso: string) => iso.split('-').reverse().join('.');
 

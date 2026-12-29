@@ -2,7 +2,7 @@ import { SetariCopiere } from '@/components/SetariCopiere';
 import { cereAprobat } from '@/lib/sesiune';
 import { citesteSetarileDeCopiere } from '@/lib/setari-copiere';
 
-export const metadata = { title: 'Setări · Iuvo' };
+export const metadata = { title: 'Setări · iuvo' };
 
 export default async function Setari() {
   const utilizator = await cereAprobat();

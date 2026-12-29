@@ -3,7 +3,7 @@ import { Marca } from '@/components/Marca';
 import { ButonIesire } from '@/components/ButonIesire';
 import { utilizatorCurent } from '@/lib/sesiune';
 
-export const metadata = { title: 'Cont în așteptare · Iuvo' };
+export const metadata = { title: 'Cont în așteptare · iuvo' };
 
 export default async function InAsteptare() {
   const utilizator = await utilizatorCurent();

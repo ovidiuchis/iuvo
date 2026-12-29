@@ -94,7 +94,7 @@ Ordinea: întâi migrarea, apoi lansarea codului care are nevoie de ea. Migrări
 | Resetarea parolei | nu există; o parolă uitată cere intervenție în bază | alege un furnizor de email cu acord de prelucrare, apoi resetare prin link cu termen scurt |
 | Blocare la inactivitate | nu există; sesiunea ține 12 ore | reintroducerea parolei după 15–30 de minute fără activitate |
 | Limitare pe cont, nu doar pe adresă | nu există | blocare temporară a contului după multe parole greșite, indiferent de adresă |
-| Cine citește jurnalul și cât se păstrează | nehotărât; azi fiecare cont își vede doar rândurile lui, iar evenimentele fără cont le vede doar proprietarul bazei | un ecran pentru superadmin și un termen de păstrare |
+| Cine citește jurnalul și cât se păstrează | hotărât: superadminul, în pagina Jurnal; intrările mai vechi de 12 luni se șterg la deschiderea paginii | deschide pagina măcar o dată pe lună; dacă nu, o sarcină programată care face ștergerea |
 | Parola rolului proprietar al bazei reale | stă în `.env.local` pe calculatorul de lucru | mutată într-un manager de parole și pusă în mediu doar când se rulează o migrare; rotită la lansare |
 | Politica de conținut strictă (nonce) | scripturile inline sunt încă permise | de făcut cu un middleware, după lansare |
 | Copii de siguranță | cele implicite din Neon | o restaurare de probă, măcar o dată, într-un proiect separat |

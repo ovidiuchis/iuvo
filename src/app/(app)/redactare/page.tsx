@@ -5,7 +5,7 @@ import { listeazaSabloane } from '@/lib/sabloane';
 import { citesteSesiunea } from '@/lib/sesiune-zilei';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Redactare · Iuvo' };
+export const metadata = { title: 'Redactare · iuvo' };
 
 export default async function Redactare() {
   const utilizator = await cereAprobat();

@@ -5,7 +5,7 @@ import { NUME_TIP, TIPURI, type TipNomenclator } from '@/lib/domeniu';
 import { esteTip, listeazaNomenclator, numaraNomenclatoare } from '@/lib/nomenclatoare';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Nomenclatoare · Iuvo' };
+export const metadata = { title: 'Nomenclatoare · iuvo' };
 
 const EXPLICATII: Record<TipNomenclator, string> = {
   spitale: 'Locurile în care lucrezi. Le alegi la sesiunea zilei.',

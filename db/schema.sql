@@ -203,6 +203,9 @@ create table setari_user (
   copiere_marime          smallint not null default 11 check (copiere_marime between 9 and 14),
   copiere_titlu_ingrosat  boolean not null default true,
   copiere_spatiere        text not null default '1' check (copiere_spatiere in ('1', '1.15', '1.5')),
+  -- Șablonul de export (textul cu marcaje pus în clipboard); NULL = cel implicit, din src/lib/copiere.ts.
+  -- copiere_titlu_ingrosat e de dinaintea lui: se mai citește doar cât contul nu și-a salvat setările din nou.
+  copiere_sablon          text check (copiere_sablon is null or char_length(copiere_sablon) between 1 and 4000),
   foreign key (spital_curent_id, user_id) references spitale (id, user_id),
   foreign key (medic_curent_id, user_id) references medici_coordonatori (id, user_id)
 );
@@ -403,4 +406,10 @@ alter table audit_log enable row level security;
 alter table audit_log force row level security;
 create policy jurnal_propriu on audit_log for select using (user_id = app_uid());
 create policy jurnal_scriere on audit_log for insert with check (user_id = app_uid());
-grant select, insert on audit_log to iuvo_app;
+-- Superadminul citește tot jurnalul (doar id-uri, deci fără drum spre datele medicilor) și poate șterge
+-- doar ce e mai vechi de 12 luni; altă cale de ștergere din jurnal nu există.
+create policy jurnal_superadmin on audit_log for select to iuvo_app using (app_este_superadmin());
+create policy jurnal_curatare on audit_log for delete to iuvo_app
+  using (app_este_superadmin() and la < now() - interval '12 months');
+grant select, insert, delete on audit_log to iuvo_app;
+create index audit_log_pe_la on audit_log (la desc);

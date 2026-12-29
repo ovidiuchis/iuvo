@@ -11,7 +11,7 @@ const UVO =
 /** Sigla: semnul ține loc de „i”, urmat de „uvo”. Înălțimea se dă din CSS. */
 export function Logo() {
   return (
-    <svg className="sigla" viewBox="0 0 111 64" role="img" aria-label="Iuvo">
+    <svg className="sigla" viewBox="0 0 111 64" role="img" aria-label="iuvo">
       <g transform="translate(-13.78 2.19) scale(0.7515)">
         <circle className="marca-punct" cx="32" cy="12.5" r="6.5" />
         <rect x="21" y="24.5" width="22" height="9" rx="2.5" />
@@ -26,7 +26,7 @@ export function Logo() {
 /** Doar semnul. Sub 32 px se folosește varianta mică, cu felii mai late. */
 export function Semn({ mic = false }: { mic?: boolean }) {
   return (
-    <svg className="semn" viewBox="0 0 64 64" role="img" aria-label="Iuvo">
+    <svg className="semn" viewBox="0 0 64 64" role="img" aria-label="iuvo">
       {mic ? (
         <>
           <circle className="marca-punct" cx="32" cy="9.5" r="7.5" />

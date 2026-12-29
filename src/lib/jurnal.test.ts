@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { auth, creeazaAuth } from './auth';
 import { cuUtilizator, type Utilizator } from './db';
-import { noteazaAcces } from './jurnal';
+import { curataJurnalul, listeazaJurnal, noteazaAcces, rezumatJurnal } from './jurnal';
 import { salveazaInNomenclator } from './nomenclatoare';
 import { finalizeazaRezultat, pornesteRezultat, stergeCiorna } from './rezultate';
 import { salveazaSablon } from './sabloane';
@@ -120,6 +120,64 @@ describe('jurnalul rezultatelor', () => {
     expect(await aleMele(b, 'rezultat.copiat')).toEqual([]);
     // Un cont nu vede jurnalul altuia.
     expect(await aleMele(b, 'rezultat.finalizat')).toEqual([]);
+  });
+});
+
+describe('jurnalul citit de superadmin', () => {
+  let admin: Utilizator;
+  beforeAll(async () => {
+    const cont = await mediu.inregistreaza('jadmin');
+    await mediu.caProprietar(['utilizatori'], `update utilizatori set rol = 'superadmin', stare = 'aprobat' where email = $1`, [cont.email]);
+    admin = await mediu.utilizator(cont.antete);
+  });
+
+  it('vede intrările altui cont, cu filtre, și doar id-uri', async () => {
+    const toate = await listeazaJurnal(admin, { cont: a.id });
+    expect(toate.total).toBeGreaterThanOrEqual(8);
+    expect(toate.randuri.every((r) => r.user_id === a.id && r.cont === 'Medic ja' && r.email === emailA)).toBe(true);
+    expect(toate.randuri[0].la).toMatch(/^\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2}$/);
+    expect(JSON.stringify(toate.randuri)).not.toContain('Inventat');
+
+    const esuate = await listeazaJurnal(admin, { cont: a.id, grupa: 'esuate' });
+    expect(esuate.randuri.map((r) => r.actiune)).toEqual(['autentificare.esuata']);
+    expect(esuate.randuri[0]).toMatchObject({ adresa_ip: '10.20.30.40', agent: AGENT });
+    expect((await listeazaJurnal(admin, { cont: a.id, ip: '10.20.30' })).total).toBe(1);
+    expect((await listeazaJurnal(admin, { cont: a.id, ip: '10.99.' })).total).toBe(0);
+
+    const rezultate = await listeazaJurnal(admin, { cont: a.id, grupa: 'rezultate' });
+    expect(rezultate.randuri.every((r) => r.tinta?.startsWith('rezultate:'))).toBe(true);
+    expect((await listeazaJurnal(admin, { cont: a.id, pana_la: '2000-01-01' })).total).toBe(0);
+    expect((await listeazaJurnal(admin, { cont: a.id, de_la: '2000-01-01' })).total).toBe(toate.total);
+    // Încercările cu un email necunoscut nu au cont; le vede doar superadminul.
+    expect((await listeazaJurnal(admin, { cont: 'fara' })).randuri.some((r) => r.agent === AGENT && r.user_id === null)).toBe(true);
+    expect((await rezumatJurnal(admin)).esuate).toBeGreaterThanOrEqual(2);
+  });
+
+  it('aprobarea unui cont apare cu numele contului țintă', async () => {
+    const nou = await mediu.inregistreaza('jc');
+    const { rows } = await mediu.caProprietar(['utilizatori'], 'select id from utilizatori where email = $1', [nou.email]);
+    const { schimbaStareaContului } = await import('./conturi');
+    await schimbaStareaContului(admin, rows[0].id, 'aprobat');
+    const conturi = await listeazaJurnal(admin, { cont: admin.id, grupa: 'conturi' });
+    expect(conturi.randuri[0]).toMatchObject({ actiune: 'cont.aprobat', cont_tinta: 'Medic jc' });
+  });
+
+  it('un medic nu citește jurnalul altora, nici ocolind verificarea din cod', async () => {
+    await expect(listeazaJurnal(b)).rejects.toThrow();
+    await expect(curataJurnalul(b)).rejects.toThrow();
+    const vazute = await cuUtilizator(b, (db) => db.query('select 1 from audit_log where user_id is distinct from app_uid()'));
+    expect(vazute.rowCount).toBe(0);
+  });
+
+  it('se șterge doar ce e mai vechi de 12 luni, și doar de către superadmin', async () => {
+    await mediu.caProprietar(['audit_log'], `insert into audit_log (user_id, actiune, agent, la) values ($1, 'rezultat.copiat', $2, now() - interval '13 months')`, [a.id, AGENT]);
+    const inainte = (await listeazaJurnal(admin, { cont: a.id })).total;
+    // Medicul nu își poate șterge nici propriile intrări.
+    expect((await cuUtilizator(a, (db) => db.query('delete from audit_log'))).rowCount).toBe(0);
+    // Nici superadminul nu poate șterge ceva recent, oricum ar scrie cererea.
+    expect((await cuUtilizator(admin, (db) => db.query('delete from audit_log where user_id = $1 and la > now() - interval \'1 month\'', [a.id]))).rowCount).toBe(0);
+    expect(await curataJurnalul(admin)).toBeGreaterThanOrEqual(1);
+    expect((await listeazaJurnal(admin, { cont: a.id })).total).toBe(inainte - 1);
   });
 });
 

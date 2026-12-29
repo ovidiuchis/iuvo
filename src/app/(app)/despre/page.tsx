@@ -1,17 +1,23 @@
 import { Logo, SLOGAN } from '@/components/Marca';
+import { NOUTATI, ziPeLung } from '@/lib/noutati';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Despre · Iuvo' };
+export const metadata = { title: 'Despre · iuvo' };
 
-// Indicativul prezent al verbului: persoana, forma latină, traducerea.
-const PREZENT = [
-  ['eu', 'iuvō', 'ajut'],
-  ['tu', 'iuvās', 'ajuți'],
-  ['el, ea', 'iuvat', 'ajută'],
-  ['noi', 'iuvāmus', 'ajutăm'],
-  ['voi', 'iuvātis', 'ajutați'],
-  ['ei, ele', 'iuvant', 'ajută'],
-];
+function Zi({ zi }: { zi: (typeof NOUTATI)[number] }) {
+  return (
+    <div className="noutati-zi">
+      <h3>
+        <time dateTime={zi.data}>{ziPeLung(zi.data)}</time>
+      </h3>
+      <ul>
+        {zi.puncte.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default async function Despre() {
   await cereAprobat();
@@ -19,7 +25,7 @@ export default async function Despre() {
     <article className="despre">
       <header className="despre-cap">
         {/* Sigla, nu numele scris cu fontul paginii (brand/README.md). */}
-        <h1 className="cuvant" aria-label="Despre Iuvo">
+        <h1 className="cuvant" aria-label="Despre iuvo">
           <Logo />
         </h1>
         <p className="cuvant-sens">
@@ -46,23 +52,10 @@ export default async function Despre() {
         </p>
       </section>
 
-      <table className="conjugare">
-        <caption>Indicativ prezent</caption>
-        <tbody>
-          {PREZENT.map(([persoana, forma, traducere], i) => (
-            <tr key={forma} className={i === 0 ? 'conjugare-eu' : undefined}>
-              <th scope="row">{persoana}</th>
-              <td lang="la">{forma}</td>
-              <td>{traducere}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
       <section>
         <h2>Ce înseamnă cuvântul</h2>
         <p>
-          <i lang="la">Iuvo</i> înseamnă „ajut”: persoana întâi singular a verbului <i lang="la">iuvare</i>. Romanii
+          <i lang="la">iuvo</i> înseamnă „ajut”: persoana întâi singular a verbului <i lang="la">iuvare</i>. Romanii
           îl foloseau pentru a ajuta și a sprijini, dar și pentru a face bine cuiva, a-l bucura. Din aceeași rădăcină
           vine <i lang="la">adiuvare</i>, iar de acolo, prin <i lang="la">adiutare</i>, au ajuns în română „a ajuta”
           și „ajutor”.
@@ -87,7 +80,7 @@ export default async function Despre() {
         <h2>Ce ne-am propus</h2>
         <p className="despre-teza">Medicul îl ajută pe om. Noi vrem să îl ajutăm pe medic.</p>
         <p>
-          Iuvo nu pune diagnostice și nu interpretează imagini. Asta e judecata ta și rămâne a ta. Îți ia însă din
+          iuvo nu pune diagnostice și nu interpretează imagini. Asta e judecata ta și rămâne a ta. Îți ia însă din
           cale ce te încetinește: textul pe care îl scrii a suta oară, verificările mărunte dinaintea trimiterii,
           căutarea examinării anterioare.
         </p>
@@ -95,6 +88,21 @@ export default async function Despre() {
           Timpul câștigat astfel se întoarce la pacient: într-o imagine privită încă o dată, într-o frază cântărită
           mai bine.
         </p>
+      </section>
+
+      <section className="noutati">
+        <h2>Ce s-a adăugat</h2>
+        {NOUTATI.slice(0, 5).map((zi) => (
+          <Zi key={zi.data} zi={zi} />
+        ))}
+        {NOUTATI.length > 5 && (
+          <details>
+            <summary>Mai vechi</summary>
+            {NOUTATI.slice(5).map((zi) => (
+              <Zi key={zi.data} zi={zi} />
+            ))}
+          </details>
+        )}
       </section>
 
       <footer className="despre-final">

@@ -6,7 +6,7 @@ import { citesteRezultat, examinareaAnterioara, fragmenteDeInserat, frazeleMele 
 import { cereAprobat } from '@/lib/sesiune';
 import { citesteSetarileDeCopiere } from '@/lib/setari-copiere';
 
-export const metadata = { title: 'Redactare · Iuvo' };
+export const metadata = { title: 'Redactare · iuvo' };
 
 export default async function PaginaRezultat({ params }: { params: Promise<{ id: string }> }) {
   const utilizator = await cereAprobat();

@@ -3,7 +3,7 @@ import { FormularSesiune } from '@/components/FormularSesiune';
 import { citesteSesiunea, optiuniSesiune } from '@/lib/sesiune-zilei';
 import { cereAprobat } from '@/lib/sesiune';
 
-export const metadata = { title: 'Sesiunea zilei · Iuvo' };
+export const metadata = { title: 'Sesiunea zilei · iuvo' };
 
 export default async function Sesiune() {
   const utilizator = await cereAprobat();

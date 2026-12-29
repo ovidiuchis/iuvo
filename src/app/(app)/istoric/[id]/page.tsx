@@ -8,7 +8,7 @@ import { citesteRezultat } from '@/lib/rezultate';
 import { cereAprobat } from '@/lib/sesiune';
 import { citesteSetarileDeCopiere } from '@/lib/setari-copiere';
 
-export const metadata = { title: 'Rezultat · Iuvo' };
+export const metadata = { title: 'Rezultat · iuvo' };
 
 export default async function PaginaDinIstoric({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ copiat?: string; revizie?: string }> }) {
   const utilizator = await cereAprobat();
@@ -35,6 +35,7 @@ export default async function PaginaDinIstoric({ params, searchParams }: { param
       masuratori={masuratori.filter((m) => m.actual)}
       copiat={copiat === '1' ? true : copiat === '0' ? false : null}
       copiere={copiere}
+      eu={utilizator.nume}
       deschideRevizia={revizie === '1'}
     />
   );

@@ -105,7 +105,10 @@ export const textFinalDin = (ciorna: string, v: ValoriMarcaje) => completeazaMar
 /** Mesajul pentru medic când finalizarea se oprește din cauza unor marcaje fără valoare. */
 export const mesajLipsa = (lipsa: string[]) => `Lipsește: ${lipsa.join(', ')}. Completează sau șterge marcajul din text.`;
 
-/** Ce ajunge în clipboard, la fel pentru rezultatele scrise aici și pentru cele importate: titlul, un rând liber, textul final. Fără date de pacient. */
+/**
+ * Rezultatul așa cum se citește în fișa lui: titlul, un rând liber, textul final. E și ce compune șablonul de export
+ * „{{sablon}}, rând liber, {{rezultat}}”; ce ajunge de fapt în clipboard hotărăște `compuneCopierea` din `copiere.ts`.
+ */
 export const textDeCopiat = (titlu: string, textFinal: string) => `${titlu.trim()}\n\n${textFinal}`;
 
 /** Locurile la care sare Tab: golurile și rândurile opționale, în ordinea din text. */

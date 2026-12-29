@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './globals.css';
 import { setariCurente } from '@/lib/sesiune';
 
-export const metadata: Metadata = { title: 'Iuvo', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'iuvo', robots: { index: false, follow: false } };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const tema = (await setariCurente())?.tema ?? 'intunecat';
