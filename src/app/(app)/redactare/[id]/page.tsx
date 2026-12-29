@@ -14,8 +14,8 @@ export default async function PaginaRezultat({ params }: { params: Promise<{ id:
   // Un rezultat al altui cont arată exact ca unul inexistent: baza de date nu îl întoarce.
   const rezultat = await citesteRezultat(utilizator, id);
   if (!rezultat) notFound();
-  // Un rezultat încheiat are un singur ecran, cel din istoric; aici se lucrează doar pe ciorne.
-  if (rezultat.stare !== 'ciorna') redirect(`/istoric/${rezultat.id}`);
+  // Un rezultat încheiat are un singur ecran, cel din Rezultate; aici se lucrează doar pe ciorne.
+  if (rezultat.stare !== 'ciorna') redirect(`/rezultate/${rezultat.id}`);
   const [fraze, fragmente, categorii, masuratori, anterioara, copiere] = await Promise.all([
     frazeleMele(utilizator),
     fragmenteDeInserat(utilizator),

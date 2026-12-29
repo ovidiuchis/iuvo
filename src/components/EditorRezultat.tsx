@@ -236,7 +236,7 @@ export function EditorRezultat({ rezultat, fraze, fragmente, categorii, masurato
     // Ce e în clipboard trebuie să fie exact textul fixat pe server.
     if (r.text_final !== final.text) copiat = await copiazaRezultatul(deCopiat(r.text_final), copiere);
     localStorage.removeItem(cheieLocala(rezultat.id));
-    router.replace(`/istoric/${rezultat.id}?copiat=${copiat ? 1 : 0}`);
+    router.replace(`/rezultate/${rezultat.id}?copiat=${copiat ? 1 : 0}`);
     router.refresh();
   }
 

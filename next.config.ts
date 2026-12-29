@@ -28,6 +28,10 @@ const antete = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Pagina Rezultate s-a numit „Istoric”; adresele vechi, salvate de medici, duc la cele noi.
+  async redirects() {
+    return [{ source: '/istoric/:cale*', destination: '/rezultate/:cale*', permanent: true }];
+  },
   async headers() {
     return [
       { source: '/:cale*', headers: antete },

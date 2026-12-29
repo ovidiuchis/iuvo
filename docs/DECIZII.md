@@ -120,14 +120,15 @@ Făcute înaintea etapei 2, la cererea proprietarului, pe datele care există de
 - **Graficul în timp** se împarte singur: pe zile până la 45 de zile, pe luni până la trei ani, apoi pe ani; intervalele fără rezultate apar goale, nu sunt sărite. E desenat în HTML și CSS, fără bibliotecă de grafice.
 - **Statisticile nu interpretează nimic**: numără și grupează. Propunerea de puncte de checklist din diferențe (SPEC 2.3) nu e aici.
 
-## Istoric (1.6)
+## Rezultate (1.6)
 
+- **Pagina se numea „Istoric”** și a fost redenumită „Rezultate” (cerut de proprietar, 29.12.2026): lista cuprinde și ciornele, iar „istoric” se poate citi ca istoricul pacientului. S-au schimbat meniul, pictograma, adresa (`/rezultate`), textele și numele din cod; `/istoric` redirecționează la adresa nouă. Lista stă în `src/lib/lista-rezultate.ts`, fiindcă `src/lib/rezultate.ts` (ciorna și finalizarea) exista deja.
 - **Filtrarea se face în baza de date**, nu în browser ca la șabloane: istoricul unui cont ajunge la mii de rezultate. Lista cere serverului o pagină de 50 la fiecare schimbare de filtru (tastarea așteaptă 200 ms) și următoarele pagini când capătul listei intră în vedere. Filtrele stau și în adresă.
 - **Perioada se aplică pe data interpretării** (ziua în care a fost scris rezultatul), nu pe data examinării; lista e ordonată tot după ea, cele mai recente întâi. Așa se potrivește cu numărul din zi și cu indexul existent.
 - **Căutarea după nume** ignoră majusculele și diacriticele de ambele părți și cere ca fiecare cuvânt scris să se regăsească în nume, în orice ordine.
 - **Filtrele de spital, medic și categorie** arată și rândurile arhivate din nomenclatoare, fiindcă rezultatele vechi trimit la ele. Valorile de filtru nevalide din adresă se ignoră.
-- **O ciornă nu are pagină în istoric**: rândul ei duce direct în redactare, iar `/istoric/<id>` al unei ciorne redirecționează acolo.
-- **Pagina unui rezultat** (`/istoric/<id>`) e doar de citit: textul așa cum se copiază (titlu, rând liber, `text_final`, regula din Redactare), datele, măsurătorile completate, notița. Dacă există revizie, se vede ultima (cu alegere între ele când sunt mai multe): textul ei și lista diferențelor, tăieturile barate și adăugirile în roșul stiloului. Etichetarea diferențelor, „Text unic” și „Față în față” rămân pentru etapa 2.
+- **O ciornă nu are pagină în Rezultate**: rândul ei duce direct în redactare, iar `/rezultate/<id>` al unei ciorne redirecționează acolo.
+- **Pagina unui rezultat** (`/rezultate/<id>`) e doar de citit: textul așa cum se copiază (titlu, rând liber, `text_final`, regula din Redactare), datele, măsurătorile completate, notița. Dacă există revizie, se vede ultima (cu alegere între ele când sunt mai multe): textul ei și lista diferențelor, tăieturile barate și adăugirile în roșul stiloului. Etichetarea diferențelor, „Text unic” și „Față în față” rămân pentru etapa 2.
 - **„Fă ca la cazul acesta”** cere numele pacientului nou chiar în pagină și pornește o ciornă în sesiunea zilei, cu datele de azi. Se copiază examinarea (modalitate, regiune, contrast, titlu, versiunea de șablon, deci și checklistul) și textul; nu se copiază nimic despre pacientul vechi: date, diagnostic de trimitere, măsurători, notiță, bife.
 - **Fără migrare**: indecșii existenți (`rezultate_pe_zi`, trigram pe numele pacientului) ajung la volumul de acum. Căutarea fără diacritice nu folosește indexul trigram; dacă devine lentă la zeci de mii de pacienți, se adaugă un index pe expresia normalizată.
 
@@ -142,7 +143,7 @@ Făcute înaintea etapei 2, la cererea proprietarului, pe datele care există de
 - Se cer pacientul și apoi șablonul, pe același ecran. Abatere de la SPEC (care pune doar căutarea șablonului): `rezultate.pacient_id` e obligatoriu, deci ciorna nu poate exista în bază fără pacient, iar o ciornă ținută doar în browser s-ar pierde.
 - Pacientul: căutare pe loc după o bucată de nume. Dacă numele scris nu există întocmai, varianta implicită la Enter e „pacient nou”; un pacient existent se alege cu săgețile. Același nume scris de mână, fără an, refolosește pacientul existent (doi omonimi se deosebesc doar prin anul nașterii).
 - Șabloanele folosite recent apar primele. Nu se poate porni un rezultat fără șablon.
-- Sub titlu apar ciornele deschise, ca să poată fi reluate până există Istoricul.
+- Sub titlu apar ciornele deschise, ca să poată fi reluate până există pagina Rezultate.
 
 **Textul ciornei**
 - Ciorna e text simplu, exact ce se vede. La pornire, din șablon: titlurile de secțiune (`## `) dispar, variantele (`/ `) devin text obișnuit, golurile devin `___` (câte unul pentru fiecare dimensiune, despărțite prin `/`), iar rândurile opționale își păstrează `? ` în față.
@@ -176,7 +177,7 @@ Făcute înaintea etapei 2, la cererea proprietarului, pe datele care există de
 
 ## Un singur ecran pentru rezultatul încheiat
 
-Un rezultat finalizat sau verificat se vede doar la `/istoric/[id]` (`FisaRezultat`). `/redactare/[id]` lucrează numai pe ciorne și trimite acolo orice rezultat încheiat; „Verifică și copiază” duce tot acolo, cu rezultatul copierii în adresă (`?copiat=1` sau `0`). Deschis din istoric, ecranul are doar „Copiază” și „Fă ca la cazul acesta” (cerința proprietarului). Imediat după finalizare apare în plus „Rezultat nou”, ca buton principal și cu focusul pe el, ca următorul rezultat să pornească din tastatură. Componenta `RezultatFinalizat` a fost scoasă.
+Un rezultat finalizat sau verificat se vede doar la `/rezultate/[id]` (`FisaRezultat`). `/redactare/[id]` lucrează numai pe ciorne și trimite acolo orice rezultat încheiat; „Verifică și copiază” duce tot acolo, cu rezultatul copierii în adresă (`?copiat=1` sau `0`). Deschis din Rezultate, ecranul are doar „Copiază” și „Fă ca la cazul acesta” (cerința proprietarului). Imediat după finalizare apare în plus „Rezultat nou”, ca buton principal și cu focusul pe el, ca următorul rezultat să pornească din tastatură. Componenta `RezultatFinalizat` a fost scoasă.
 
 ## Ștergerea ciornei și confirmarea la finalizare (cerute de proprietar)
 
@@ -206,12 +207,12 @@ Un rezultat finalizat sau verificat se vede doar la `/istoric/[id]` (`FisaRezult
 - **E singura pagină indexabilă**: își pune singură `robots: index` în metadate, peste `noindex`-ul din layout-ul rădăcină. `robots.txt`, antetele și adresa canonică (cere domeniul final) rămân de hotărât după auditul de securitate.
 - **Vizitatorul fără cont vede tema întunecată**, cea implicită; tema se ține în setările contului și nu există comutator pe pagina publică.
 
-## Revizia medicului coordonator, adăugată din istoric (cerută de proprietar)
+## Revizia medicului coordonator, adăugată din Rezultate (cerută de proprietar)
 
 Prima bucată din fluxul de revizie (SPEC 2.2), adusă înaintea etapei 2: doar **lipirea** textului.
 
-- **Unde**: în fișa rezultatului (`/istoric/[id]`), butonul „Adaugă revizia” deschide pe loc, în locul textului, câmpul în care se lipește textul întors de coordonator (`Ctrl+Enter` salvează, `Esc` renunță). În lista istoricului, rezultatele încheiate fără revizie au pe rând legătura „Adaugă revizia”, care deschide fișa cu câmpul gata, și există filtrul „Fără revizie” (`?revizie=fara`).
-- **Ce se salvează** (`adaugaRevizie` din `src/lib/istoric.ts`): un rând în `rezultate_revizii` cu sursa `lipit` și diferențele în `revizii_diferente`, fără etichetă, la fel ca rândurile importate. `text_final` nu se atinge. Se scrie și `revizie.adaugata` în `audit_log` (doar numărul reviziei și numărul de diferențe, fără text).
+- **Unde**: în fișa rezultatului (`/rezultate/[id]`), butonul „Adaugă revizia” deschide pe loc, în locul textului, câmpul în care se lipește textul întors de coordonator (`Ctrl+Enter` salvează, `Esc` renunță). În lista rezultatelor, rezultatele încheiate fără revizie au pe rând legătura „Adaugă revizia”, care deschide fișa cu câmpul gata, și există filtrul „Fără revizie” (`?revizie=fara`).
+- **Ce se salvează** (`adaugaRevizie` din `src/lib/lista-rezultate.ts`): un rând în `rezultate_revizii` cu sursa `lipit` și diferențele în `revizii_diferente`, fără etichetă, la fel ca rândurile importate. `text_final` nu se atinge. Se scrie și `revizie.adaugata` în `audit_log` (doar numărul reviziei și numărul de diferențe, fără text).
 - **Starea**: rezultatul trece în `verificat` la salvarea reviziei, ca la cazurile importate cu revizie.
 - **„Marchează verificat”** (cerut de proprietar; „Fără modificări” din SPEC): în fișa unui rezultat finalizat fără revizie, trece starea în `verificat` fără niciun rând de revizie (`marcheazaVerificat`). Cere o confirmare pe loc, fiindcă starea nu se mai întoarce la `finalizat`. „Verificat fără modificări” se deosebește de „verificat cu revizie” doar prin lipsa rândului din `rezultate_revizii`; statisticile îl numără deja ca revizuit, fără diferențe. O revizie se poate adăuga și după. În `audit_log` se scrie `rezultat.verificat` cu id-ul rezultatului, fără alte detalii. În listă nu are legătură pe rând (nu încape curat lângă „Adaugă revizia”); se face din fișă.
 - **Filtrul „Fără revizie”** arată doar rezultatele în starea `finalizat` fără revizie, adică cele care încă așteaptă răspunsul coordonatorului; cele marcate verificate dispar din el.
@@ -250,7 +251,7 @@ Prima bucată din fluxul de revizie (SPEC 2.2), adusă înaintea etapei 2: doar 
 
 Raportul a găsit izolarea din baza de date corectă; riscurile erau în jurul ei. S-a reparat ce nu cerea o hotărâre a proprietarului:
 
-- **Numele căutat în Istoric nu mai ajunge în adresă.** Textul căutării stă în `sessionStorage` (doar fila curentă) și nu se citește din `?q=`. Celelalte filtre rămân în adresă.
+- **Numele căutat în Rezultate nu mai ajunge în adresă.** Textul căutării stă în `sessionStorage` (doar fila curentă) și nu se citește din `?q=`. Celelalte filtre rămân în adresă.
 - **Copia locală a ciornei** poartă id-ul contului și trăiește cel mult 24 h; la deschiderea editorului se șterg copiile altui cont și cele expirate. „Ieși din cont” șterge toate cheile `iuvo:` din browser. La expirarea sesiunii copia NU se șterge: salvarea automată primește un mesaj, editorul rămâne pe ecran și salvează singur după reautentificare.
 - **Sesiunea ține 12 ore de la autentificare și nu se prelungește prin folosire** (`expiresIn` + `disableSessionRefresh`); cookie-ul e de sesiune (`rememberMe: false`), deci dispare la închiderea browserului. Biblioteca dă sesiunilor fără „ține-mă minte” 24 h fix, de aceea termenul se scrie într-un `databaseHooks.session.create.before`. Hotărât de proprietar. Blocarea la inactivitate și 2FA rămân de făcut.
 - **Blocarea unui cont îi șterge sesiunile**, prin conexiunea `iuvo_auth` (rolul aplicației nu are drepturi pe `sesiuni`).
@@ -295,3 +296,8 @@ Rămân de hotărât de proprietar: separarea bazei de producție de cea de dezv
 - **`{{eu}}` în fișa unui rezultat vechi** e numele de acum al contului, nu cel de la data finalizării (nu se păstrează separat).
 - Pagina: aspectul a rămas în stânga, iar șablonul stă în dreapta, deasupra exemplului, ca efectul fiecărei taste să se vadă imediat dedesubt. Exemplul folosește date inventate.
 - Neverificat automat: lipirea reală în Word sau în sistemul spitalului (ce păstrează fiecare din `<b>`, `<i>` și din paragrafele fără font). S-a verificat ce se compune pentru clipboard.
+
+## Caseta contului și tema cu trei stări (cerute de proprietar, 29.12.2026)
+
+- **Tema**: sistem, întunecată, luminoasă, în `setari_user.tema` (migrarea `008_tema_sistem.sql`, care doar lărgește verificarea). Implicită rămâne cea întunecată. „Sistem” se rezolvă numai în CSS, prin `prefers-color-scheme`, deci fără script și fără licărire la încărcare. Prețul: valorile temei luminoase apar de două ori în `globals.css` și se schimbă împreună; `light-dark()` ar evita dublarea, dar browserele mai vechi din spitale ar rămâne fără culori.
+- **Caseta** din josul meniului are o linie gri și o pictogramă de persoană lângă nume. Unda de accent stă pe conturul cardului de sesiune, care e mai important (proprietarul). Variantele cu accent pe caseta contului atrăgeau atenția unde nu trebuia.

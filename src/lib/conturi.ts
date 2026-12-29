@@ -2,7 +2,8 @@ import { stergeSesiunile } from './auth';
 import { cuUtilizator, type Rol, type Stare, type Utilizator } from './db';
 import { cereId, EroareValidare } from './erori';
 
-export type Tema = 'intunecat' | 'luminos';
+export const TEME = ['sistem', 'intunecat', 'luminos'] as const;
+export type Tema = (typeof TEME)[number];
 
 export type Cont = {
   id: string;

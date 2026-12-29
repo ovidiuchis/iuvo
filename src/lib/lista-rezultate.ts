@@ -9,7 +9,7 @@ import { corpFinal } from './text-rezultat';
 
 export const STARI: StareRezultat[] = ['ciorna', 'finalizat', 'verificat'];
 
-export type FiltreIstoric = {
+export type FiltreRezultate = {
   /** Bucăți din numele pacientului; fiecare cuvânt trebuie să se regăsească. */
   q?: string;
   /** Perioada, pe data interpretării (ziua în care a fost scris rezultatul), capete incluse. */
@@ -24,7 +24,7 @@ export type FiltreIstoric = {
   revizie?: string;
 };
 
-export type RandIstoric = {
+export type RandRezultat = {
   id: string;
   stare: StareRezultat;
   pacient: string;
@@ -38,18 +38,18 @@ export type RandIstoric = {
   are_revizie: boolean;
 };
 
-export const PAGINA_ISTORIC = 50;
+export const PAGINA_REZULTATE = 50;
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const data = (s?: string) => (s && DATA.test(s) && !Number.isNaN(Date.parse(s)) ? s : null);
 const uuid = (s?: string) => (esteUuid(s) ? s : null);
 
 /**
- * O pagină din istoricul contului, cele mai recente întâi, plus numărul total al celor care se potrivesc.
+ * O pagină din rezultatele contului, cele mai recente întâi, plus numărul total al celor care se potrivesc.
  * Filtrarea se face în baza de date, fiindcă istoricul unui cont ajunge la mii de rezultate.
  * Valorile de filtru nevalide se ignoră, ca o adresă scrisă greșit să nu dea eroare.
  */
-export async function listeazaIstoric(utilizator: Utilizator, f: FiltreIstoric = {}, deLa = 0): Promise<{ randuri: RandIstoric[]; total: number }> {
+export async function listeazaRezultate(utilizator: Utilizator, f: FiltreRezultate = {}, deLa = 0): Promise<{ randuri: RandRezultat[]; total: number }> {
   // Numele se compară fără diacritice și fără deosebire de majuscule, de ambele părți.
   const cuvinte = faraDiacritice(f.q ?? '').split(/\s+/).filter(Boolean).slice(0, 6);
   const parametri = [
@@ -75,7 +75,7 @@ export async function listeazaIstoric(utilizator: Utilizator, f: FiltreIstoric =
      and ($9::text is null or (case when $9 = 'cu' then r.stare <> 'ciorna' else r.stare = 'finalizat' end
                                and ($9 = 'cu') = exists (select 1 from rezultate_revizii v where v.rezultat_id = r.id)))`;
   return cuUtilizator(utilizator, async (db) => {
-    const { rows } = await db.query<RandIstoric>(
+    const { rows } = await db.query<RandRezultat>(
       `select r.id, r.stare, p.nume as pacient, p.an_nastere, r.modalitate, r.titlu,
               r.data_examinarii::text as data_examinarii, r.data_interpretarii::text as data_interpretarii,
               sp.nume as spital, m.nume as medic,
@@ -86,7 +86,7 @@ export async function listeazaIstoric(utilizator: Utilizator, f: FiltreIstoric =
        left join medici_coordonatori m on m.id = r.medic_coordonator_id
        where ${conditii}
        order by r.data_interpretarii desc, r.creat_la desc, r.id
-       limit ${PAGINA_ISTORIC} offset $10`,
+       limit ${PAGINA_REZULTATE} offset $10`,
       [...parametri, Math.max(0, Math.floor(Number(deLa) || 0))],
     );
     const total = await db.query(`select count(*)::int as n from rezultate r join pacienti p on p.id = r.pacient_id where ${conditii}`, parametri);
@@ -97,7 +97,7 @@ export async function listeazaIstoric(utilizator: Utilizator, f: FiltreIstoric =
 export type Optiune = { id: string; nume: string };
 
 /** Din ce se aleg filtrele: toate spitalele, medicii și categoriile contului, și cele arhivate, fiindcă rezultatele vechi trimit la ele. */
-export async function optiuniIstoric(utilizator: Utilizator): Promise<{ spitale: Optiune[]; medici: Optiune[]; categorii: Optiune[] }> {
+export async function optiuniRezultate(utilizator: Utilizator): Promise<{ spitale: Optiune[]; medici: Optiune[]; categorii: Optiune[] }> {
   return cuUtilizator(utilizator, async (db) => ({
     spitale: (await db.query<Optiune>('select id, nume from spitale order by lower(nume)')).rows,
     medici: (await db.query<Optiune>('select id, nume from medici_coordonatori order by lower(nume)')).rows,

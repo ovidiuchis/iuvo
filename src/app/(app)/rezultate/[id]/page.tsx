@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { FisaRezultat } from '@/components/FisaRezultat';
-import { completariRezultat } from '@/lib/istoric';
+import { completariRezultat } from '@/lib/lista-rezultate';
 import { noteazaAcces } from '@/lib/jurnal';
 import { listeazaMasuratori } from '@/lib/masuratori';
 import { citesteRezultat } from '@/lib/rezultate';
@@ -10,7 +10,7 @@ import { citesteSetarileDeCopiere } from '@/lib/setari-copiere';
 
 export const metadata = { title: 'Rezultat · iuvo' };
 
-export default async function PaginaDinIstoric({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ copiat?: string; revizie?: string }> }) {
+export default async function PaginaRezultat({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ copiat?: string; revizie?: string }> }) {
   const utilizator = await cereAprobat();
   const { id } = await params;
   // Un rezultat al altui cont arată exact ca unul inexistent: baza de date nu îl întoarce.

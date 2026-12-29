@@ -150,7 +150,7 @@ const CIORNA: PaginaAjutor = {
     {
       titlu: 'Finalizarea și ștergerea',
       puncte: [
-        '„Finalizează” cere o confirmare pe rândul de sub titlu. După confirmare ajungi la pagina rezultatului, în Istoric.',
+        '„Finalizează” cere o confirmare pe rândul de sub titlu. După confirmare ajungi la pagina rezultatului, în Rezultate.',
         'Ce se copiază hotărăște șablonul de export din Setări: implicit pacientul, datele, diagnosticul de trimitere, titlul examinării și textul. Tot acolo alegi fontul și mărimea.',
         '„Șterge ciorna” șterge definitiv textul și măsurătorile ei. Merge doar cât rezultatul e ciornă. Pacientul rămâne.',
       ],
@@ -181,8 +181,8 @@ const SESIUNE: PaginaAjutor = {
   ],
 };
 
-const ISTORIC: PaginaAjutor = {
-  titlu: 'Istoric',
+const REZULTATE: PaginaAjutor = {
+  titlu: 'Rezultate',
   peScurt: [
     'Toate rezultatele tale, cu cele mai recente primele.',
     'Cauți după numele pacientului și filtrezi. Lista se schimbă pe loc, fără buton.',
@@ -435,12 +435,12 @@ const NOMENCLATOARE: PaginaAjutor = {
     {
       id: 'spitale',
       titlu: 'Spitale',
-      text: ['Locurile în care lucrezi. Alegi unul la sesiunea zilei, iar rezultatele scrise atunci îl poartă. Apoi poți filtra după el în Istoric și în Statistici.'],
+      text: ['Locurile în care lucrezi. Alegi unul la sesiunea zilei, iar rezultatele scrise atunci îl poartă. Apoi poți filtra după el în Rezultate și în Statistici.'],
     },
     {
       id: 'medici',
       titlu: 'Medici coordonatori',
-      text: ['Medicii pentru care scrii. Alegi unul la sesiunea zilei. Apare la fiecare rezultat și e filtru în Istoric și în Statistici.'],
+      text: ['Medicii pentru care scrii. Alegi unul la sesiunea zilei. Apare la fiecare rezultat și e filtru în Rezultate și în Statistici.'],
     },
     {
       id: 'regiuni',
@@ -450,7 +450,7 @@ const NOMENCLATOARE: PaginaAjutor = {
     {
       id: 'categorii',
       titlu: 'Categorii de patologie',
-      text: ['Cu ele îți etichetezi rezultatele, dacă vrei. Alegi categoria la redactare, sub text. Apoi e filtru în Istoric și grupare în Statistici.'],
+      text: ['Cu ele îți etichetezi rezultatele, dacă vrei. Alegi categoria la redactare, sub text. Apoi e filtru în Rezultate și grupare în Statistici.'],
     },
     {
       id: 'prescurtari',
@@ -653,7 +653,7 @@ export const PESTE_TOT: SectiuneAjutor = {
   puncte: [
     '[[?]] deschide și închide acest ajutor, când nu scrii într-un câmp. [[Esc]] îl închide. Se schimbă singur după pagina pe care ești.',
     'Butonul de lângă siglă restrânge meniul la pictograme, ca să ai mai mult loc.',
-    'Jos în meniu schimbi tema, luminoasă sau întunecată, și ieși din cont.',
+    'Jos în meniu, în caseta cu numele tău, alegi tema (ca sistemul, întunecată sau luminoasă) și ieși din cont.',
     'În liste, [[/]] duce la căutare.',
   ],
 };
@@ -663,8 +663,8 @@ const RUTE: [RegExp, PaginaAjutor][] = [
   [/^\/redactare\/[^/]+/, CIORNA],
   [/^\/redactare/, PORNIRE],
   [/^\/sesiune/, SESIUNE],
-  [/^\/istoric\/[^/]+/, FISA],
-  [/^\/istoric/, ISTORIC],
+  [/^\/rezultate\/[^/]+/, FISA],
+  [/^\/rezultate/, REZULTATE],
   [/^\/sabloane\/[^/]+/, EDITOR_SABLON],
   [/^\/sabloane/, SABLOANE],
   [/^\/nomenclatoare/, NOMENCLATOARE],

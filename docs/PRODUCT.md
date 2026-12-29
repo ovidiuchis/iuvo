@@ -15,7 +15,7 @@ Iuvo („ajut”, în latină) este instrumentul de lucru al unui medic radiolog
 2. **Redactare**: alege un șablon (recente, căutare tastată sau modalitate și regiune), completează datele examinării și scrie rezultatul. Are la îndemână checklist-ul șablonului, frazele lui frecvente, măsurătorile și examinarea anterioară a aceluiași pacient.
 3. **Verificare și copiere**: aplicația extinde prescurtările, semnalează greșelile de tastare, golurile necompletate, variantele de șablon rămase în dublu și punctele de checklist nebifate. Avertizează, nu blochează. Apoi medicul copiază textul în sistemul spitalului.
 4. **Revizie**: după ce medicul coordonator modifică rezultatul, medicul lipește textul final (sau încarcă un fișier Word). Aplicația arată diferențele, iar el le etichetează: ratat, în plus, reformulare, măsurătoare.
-5. **Istoric și statistici**: caută după pacient, tip de examinare, spital, medic, patologie; vede câte rezultate a scris și unde e corectat cel mai des.
+5. **Rezultate și statistici**: caută după pacient, tip de examinare, spital, medic, patologie; vede câte rezultate a scris și unde e corectat cel mai des.
 
 ## Ce îl deosebește
 

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 // Pictograme liniare, aceeași grosime de linie.
 const PICTOGRAME: Record<string, string> = {
   '/redactare': 'M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4',
-  '/istoric': 'M12 7v5l3 2M4 12a8 8 0 1 0 2.5-5.8M4 5v4h4',
+  '/rezultate': 'M9 3h6v4H9zM9 5H5v16h14V5h-4M9 14l2 2 4-4',
   '/sabloane': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
   '/statistici': 'M4 20V10M10 20V4M16 20v-7M21 20H3',
   '/nomenclatoare': 'M4 6h16M4 12h16M4 18h10',
@@ -18,7 +18,7 @@ const PICTOGRAME: Record<string, string> = {
 
 const PAGINI = [
   ['/redactare', 'Redactare'],
-  ['/istoric', 'Istoric'],
+  ['/rezultate', 'Rezultate'],
   ['/sabloane', 'Șabloane'],
   ['/statistici', 'Statistici'],
 ];

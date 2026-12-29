@@ -196,7 +196,7 @@ create table setari_user (
   user_id            uuid primary key references utilizatori (id),
   spital_curent_id   uuid,
   medic_curent_id    uuid,
-  tema               text not null default 'intunecat' check (tema in ('intunecat', 'luminos')),
+  tema               text not null default 'intunecat' check (tema in ('sistem', 'intunecat', 'luminos')),
   -- Cum se copiază un rezultat în clipboard; 'simplu' = doar text, fără formatare.
   copiere_font            text not null default 'simplu'
     check (copiere_font in ('simplu', 'Arial', 'Times New Roman', 'Calibri', 'Cambria', 'Verdana', 'Tahoma')),

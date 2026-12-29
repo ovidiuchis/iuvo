@@ -6,13 +6,13 @@ Termeni: **rezultat** = textul scris de medic pentru o examinare; **revizie** = 
 
 ## Structura aplicației
 
-Meniu lateral: **Redactare**, **Istoric**, **Șabloane**, **Statistici**. Sub meniu: sesiunea zilei (spital, medic coordonator, câte rezultate a scris azi, „Schimbă sesiunea”). Jos: numele utilizatorului și comutatorul de temă.
+Meniu lateral: **Redactare**, **Rezultate**, **Șabloane**, **Statistici**. Sub meniu: sesiunea zilei (spital, medic coordonator, câte rezultate a scris azi, „Schimbă sesiunea”). Jos: numele utilizatorului și alegerea temei (sistem, întunecată, luminoasă).
 
 Superadminul are în plus pagina **Conturi**. Nu are acces la datele medicilor.
 
 ---
 
-## Etapa 1: conturi, șabloane, redactare, istoric
+## Etapa 1: conturi, șabloane, redactare, rezultate
 
 ### 1.1 Conturi
 
@@ -75,7 +75,7 @@ Ecranul principal. Reper vizual: mockup-ul „Redactare – checklist separat”
 
 Ce se copiază: doar corpul rezultatului (titlul examinării și textul), fără antetul cu date de pacient. **Decizie deschisă**: dacă medicul vrea și antetul; implicit, fără.
 
-### 1.6 Istoric
+### 1.6 Rezultate
 
 - Listă cu rezultatele contului: pacient, examinare, date, spital, medic, stare.
 - Căutare după fragment de nume și filtre pe perioadă, modalitate, spital, medic, stare, categorie de patologie.
@@ -159,7 +159,7 @@ Când aceeași regiune anatomică apare repetat în diferențe etichetate „Rat
 
 ### 3.2 Căutare în text
 
-Căutare în textul rezultatelor (final sau ciornă), combinabilă cu filtrele din istoric. Exemplu de interogare care trebuie să meargă: toate rezultatele CT de torace cu contrast, din ultimul an, cu categoria „Tumoral”.
+Căutare în textul rezultatelor (final sau ciornă), combinabilă cu filtrele din Rezultate. Exemplu de interogare care trebuie să meargă: toate rezultatele CT de torace cu contrast, din ultimul an, cu categoria „Tumoral”.
 
 ### 3.3 Importul istoricului
 

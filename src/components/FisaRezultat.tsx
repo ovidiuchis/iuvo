@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { amCopiatRezultatul, faCaLaCaz, marcheazaVerificatAici, salveazaRevizia } from '@/app/(app)/istoric/actiuni';
+import { amCopiatRezultatul, faCaLaCaz, marcheazaVerificatAici, salveazaRevizia } from '@/app/(app)/rezultate/actiuni';
 import { dataRo, NUME_CONTRAST, NUME_STARE } from '@/lib/domeniu';
-import type { Completari, Diferenta } from '@/lib/istoric';
+import type { Completari, Diferenta } from '@/lib/lista-rezultate';
 import type { RandMasuratoare } from '@/lib/masuratori';
 import type { Rezultat } from '@/lib/rezultate';
 import { comparaDimensiuni, scrieDimensiuni, textDeCopiat } from '@/lib/text-rezultat';
@@ -35,7 +35,7 @@ function RandDiferenta({ d }: { d: Diferenta }) {
 
 /**
  * Singurul ecran al unui rezultat încheiat: se citește, se copiază din nou, se ia ca model pentru un rezultat nou.
- * Aici ajungi din istoric și imediat după „Verifică și copiază” (atunci `copiat` spune dacă textul e în clipboard).
+ * Aici ajungi din Rezultate și imediat după „Verifică și copiază” (atunci `copiat` spune dacă textul e în clipboard).
  * „Adaugă revizia” deschide pe loc câmpul în care se lipește textul întors de medicul coordonator; după salvare se văd diferențele.
  */
 export function FisaRezultat({
@@ -55,7 +55,7 @@ export function FisaRezultat({
   copiere: SetariCopiere;
   /** Numele medicului care a scris rezultatul, pentru marcajul {{eu}} din șablonul de export. */
   eu: string;
-  /** Venit din lista istoricului prin „Adaugă revizia”: câmpul de revizie e deja deschis. */
+  /** Venit din lista rezultatelor prin „Adaugă revizia”: câmpul de revizie e deja deschis. */
   deschideRevizia?: boolean;
 }) {
   const [text, setText] = useState<'rezultat' | 'revizie'>('rezultat');
@@ -135,7 +135,7 @@ export function FisaRezultat({
           : `Revizie salvată: ${raspuns.diferente === 1 ? 'o diferență' : `${raspuns.diferente} diferențe`}, în dreapta.`,
       );
       // Pagina se cere din nou, ca revizia și starea să vină din baza de date. Adresa rămâne fără „?revizie”.
-      router.replace(`/istoric/${r.id}`);
+      router.replace(`/rezultate/${r.id}`);
       router.refresh();
     });
   }
@@ -164,7 +164,7 @@ export function FisaRezultat({
     <div className="ecran fisa">
       <div className="bara">
         <h1 className="firimituri">
-          <Link href="/istoric">Istoric</Link>
+          <Link href="/rezultate">Rezultate</Link>
           <span aria-hidden="true">/</span>
           <span className="firimituri-titlu" title={r.pacient}>
             {r.pacient}
@@ -230,7 +230,7 @@ export function FisaRezultat({
           >
             Fă ca la cazul acesta
           </button>
-          {/* „Rezultat nou” apare doar imediat după finalizare; deschis din istoric, ecranul are doar copierea și „Fă ca la cazul acesta”. */}
+          {/* „Rezultat nou” apare doar imediat după finalizare; deschis din Rezultate, ecranul are doar copierea și „Fă ca la cazul acesta”. */}
           {proaspatFinalizat && (
             <Link ref={rezultatNou} href="/redactare" className="buton principal">
               Rezultat nou

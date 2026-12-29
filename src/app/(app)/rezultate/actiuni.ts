@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { EroareValidare } from '@/lib/erori';
-import { adaugaRevizie, listeazaIstoric, marcheazaVerificat, pornesteCaLaCaz, type FiltreIstoric } from '@/lib/istoric';
+import { adaugaRevizie, listeazaRezultate, marcheazaVerificat, pornesteCaLaCaz, type FiltreRezultate } from '@/lib/lista-rezultate';
 import { noteazaAcces } from '@/lib/jurnal';
 import type { DatePacient } from '@/lib/pacienti';
 import { cereAprobat } from '@/lib/sesiune';
@@ -15,10 +15,10 @@ export async function amCopiatRezultatul(rezultatId: string) {
   await noteazaAcces(await cereAprobat(), 'rezultat.copiat', rezultatId);
 }
 
-/** O pagină din istoric pentru filtrele date; o cheamă lista la fiecare schimbare de filtru și la încărcarea în trepte. */
-export async function cautaInIstoric(f: FiltreIstoric, deLa = 0) {
+/** O pagină din lista de rezultate pentru filtrele date; o cheamă lista la fiecare schimbare de filtru și la încărcarea în trepte. */
+export async function cautaInRezultate(f: FiltreRezultate, deLa = 0) {
   const utilizator = await cereAprobat();
-  return listeazaIstoric(
+  return listeazaRezultate(
     utilizator,
     { q: text(f?.q), de_la: text(f?.de_la), pana_la: text(f?.pana_la), modalitate: text(f?.modalitate), spital: text(f?.spital), medic: text(f?.medic), stare: text(f?.stare), categorie: text(f?.categorie), revizie: text(f?.revizie) },
     Number(deLa) || 0,

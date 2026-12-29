@@ -2,7 +2,7 @@
 
 Direcția: **gri prin natură, electric prin design**. Un instrument profesional pentru text mult: griuri neutre, un singur accent (albastru electric) și ierarhie făcută din tipografie, aliniere și spațiu. Repere: Linear, tipografia elvețiană, stațiile de lucru de radiologie. Înlocuiește direcția anterioară, „Fișa clinică” (vezi `DECIZII.md`).
 
-Interfața e cam 97% monocromă. Albastrul apare doar la: acțiunea principală, elementul activ din meniu, selecție, linkuri și inelul de focus.
+Interfața e cam 97% monocromă. Albastrul apare doar la: acțiunea principală, elementul activ din meniu, linia cardului de sesiune (cerută de proprietar), selecție, linkuri și inelul de focus.
 
 ## Principii
 
@@ -10,7 +10,7 @@ Interfața e cam 97% monocromă. Albastrul apare doar la: acțiunea principală,
 2. **Ajutoarele stau lângă text**, în panoul din dreapta, nu în el.
 3. **Un singur buton principal pe ecran.** La redactare: „Verifică și copiază”. La revizie: „Marchează verificat”.
 4. **Avertizările apar când le ceri**, la pasul de verificare.
-5. **Întunecat implicit.** Sala de citire e în semiîntuneric. Tema luminoasă e la un clic și e la fel de îngrijită.
+5. **Întunecat implicit.** Sala de citire e în semiîntuneric. Tema luminoasă e la un clic și e la fel de îngrijită. A treia variantă, „sistem”, urmează setarea calculatorului.
 6. **Ierarhie prin grosime și spațiu**, nu prin mărimi mari sau culori.
 7. **Fără decor**: fără degradeuri, sticlă mată, umbre de efect sau elemente rotite.
 
@@ -80,7 +80,7 @@ Lățimea textului rezultatului: cel mult 72–74 de caractere pe rând.
 
 ## Componente
 
-**Meniul lateral.** Lățime 220 px, fond `--panel`, despărțit de conținut printr-o linie `--line`. Sus, pe un rând: sigla și comutatorul care restrânge meniul la pictograme (52 px; alegerea se ține în cookie-ul `meniu`). Navigarea cu pictograme liniare de 16 px (grosime 1,5); grupul de jos (Nomenclatoare, Conturi, Despre Iuvo), apoi utilizatorul, tema și ieșirea. Elementul activ: fond `--tint`, text `--acctext`. În meniul restrâns pictogramele au 20 px, numele apar ca indiciu la hover și focus, iar elementul activ are fond plin `--acc` cu `--accink`. Sub 900 px meniul se așază deasupra conținutului și nu se restrânge.
+**Meniul lateral.** Lățime 220 px, fond `--panel`, despărțit de conținut printr-o linie `--line`. Sus, pe un rând: sigla și comutatorul care restrânge meniul la pictograme (52 px; alegerea se ține în cookie-ul `meniu`). Navigarea cu pictograme liniare de 16 px (grosime 1,5); grupul de jos (Nomenclatoare, Conturi, Despre Iuvo), apoi caseta contului: fără fond, doar o linie `--line`, colțuri de 8 px, cu o pictogramă de persoană lângă nume, ajutorul, tema (sistem, întunecată, luminoasă, ca `Segmente` cu pictograme) și ieșirea. În meniul restrâns tema e un singur buton, care trece prin cele trei. Elementul activ: fond `--tint`, text `--acctext`. În meniul restrâns pictogramele au 20 px, numele apar ca indiciu la hover și focus, iar elementul activ are fond plin `--acc` cu `--accink`. Sub 900 px meniul se așază deasupra conținutului și nu se restrânge.
 
 **Ecrane care încap în fereastră.** Pagina nu derulează: `.cadru` are înălțimea ferestrei, iar un ecran de lucru e un `.ecran` (coloană) în care antetul și filtrele stau pe loc și derulează doar partea marcată `.intins`. Sub 900 px lățime sau 480 px înălțime se revine la derularea paginii. Niciun conținut nu lățește ecranul: tabelele de listă au coloane fixe (`.tabel-fix`), iar textul lung se taie cu „…” și apare întreg în `title`.
 
@@ -98,7 +98,7 @@ Lățimea textului rezultatului: cel mult 72–74 de caractere pe rând.
 
 **Câmpuri.** Etichetă deasupra, 13 px, `--ink2`. Focus vizibil: contur de 2 px `--focus`.
 
-**Sesiunea zilei.** Card în meniu, sub navigarea principală: fond `--sheet`, contur `--line`, colțuri de 8 px; spitalul (600), medicul și „N rezultate azi” în `--ink2`, apoi legătura „Schimbă sesiunea”. În meniul restrâns devine o pictogramă de calendar cu numărul de azi într-o pastilă `--acc` pe colț, iar restul apare ca indiciu.
+**Sesiunea zilei.** Card în meniu, sub navigarea principală: fond `--sheet`, contur discret de accent (`--line` cu 35% `--acc`), fiindcă e mai importantă decât caseta contului, colțuri de 8 px; spitalul (600), medicul și „N rezultate azi” în `--ink2`, apoi legătura „Schimbă sesiunea”. În meniul restrâns devine o pictogramă de calendar cu numărul de azi într-o pastilă `--acc` pe colț, iar restul apare ca indiciu.
 
 **Ecranul de redactare.** Sus, pe un rând: numele pacientului, starea, „Salvat automat la HH:MM”, „Rezultat nou” și butonul principal. Dedesubt linia examinării (titlul în `--ink`, restul în `--ink2`, tăiată cu „…”), apoi un rând cu datele examinării. Restul înălțimii: textul în stânga, iar în dreapta (300–380 px) checklistul, măsurătorile și examinarea anterioară, una sub alta, derulate împreună. „Deschide alături” pune textul anterior întreg în locul panoului din dreapta.
 

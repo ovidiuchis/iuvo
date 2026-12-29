@@ -1,13 +1,14 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { schimbaStareaContului, schimbaTema } from '@/lib/conturi';
-import { cereAprobat, cereSuperadmin, setariCurente } from '@/lib/sesiune';
+import { schimbaStareaContului, schimbaTema, TEME } from '@/lib/conturi';
+import { cereAprobat, cereSuperadmin } from '@/lib/sesiune';
 
-export async function comutaTema() {
+export async function alegeTema(formular: FormData) {
   const utilizator = await cereAprobat();
-  const actuala = (await setariCurente())?.tema ?? 'intunecat';
-  await schimbaTema(utilizator, actuala === 'intunecat' ? 'luminos' : 'intunecat');
+  const tema = TEME.find((t) => t === formular.get('tema'));
+  if (!tema) return;
+  await schimbaTema(utilizator, tema);
   revalidatePath('/', 'layout');
 }
 

@@ -181,7 +181,7 @@ export async function stergeCiorna(utilizator: Utilizator, id: string) {
   if (!esteUuid(id)) throw new EroareValidare('Rezultatul nu există.');
   await cuUtilizator(utilizator, async (db) => {
     const ciorna = (await db.query(`select id from rezultate where id = $1 and stare = 'ciorna' for update`, [id])).rows[0];
-    if (!ciorna) throw new EroareValidare('Doar o ciornă se poate șterge. Un rezultat finalizat rămâne în istoric.');
+    if (!ciorna) throw new EroareValidare('Doar o ciornă se poate șterge. Un rezultat finalizat rămâne în lista de rezultate.');
     await db.query('delete from masuratori where rezultat_id = $1', [id]);
     await db.query(`delete from rezultate where id = $1 and stare = 'ciorna'`, [id]);
     await noteaza(db, 'ciorna.stearsa', id);

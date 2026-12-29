@@ -46,6 +46,32 @@
   --ok: #15803d;
 }
 
+/* Tema „sistem”: fără preferință, sau cu una întunecată, rămân valorile din :root.
+   Valorile de aici sunt cele din tema luminoasă; se schimbă împreună. */
+@media (prefers-color-scheme: light) {
+  [data-tema='sistem'] {
+    color-scheme: light;
+    --bg: #fafafa;
+    --sheet: #ffffff;
+    --panel: #f5f5f5;
+    --ink: #171717;
+    --ink2: #525252;
+    --mute: #737373;
+    --line: #e5e5e5;
+    --acc: #2454ff;
+    --acchover: #1d43d8;
+    --accink: #ffffff;
+    --acctext: #2454ff;
+    --tint: #eef2ff;
+    --focus: #2454ff;
+    --pen: #b91c1c;
+    --penbg: #fef2f2;
+    --warn: #fef3c7;
+    --warnink: #78350f;
+    --ok: #15803d;
+  }
+}
+
 :root {
   --sans: InterVariable, system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -448,19 +474,58 @@ input:focus-visible {
 .meniu-jos {
   display: grid;
   gap: 2px;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin: auto 4px 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .meniu-utilizator {
-  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
   padding: 0 8px;
-  overflow: hidden;
   font-size: 13px;
   font-weight: 600;
+}
+
+.meniu-nume {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.meniu-avatar {
+  display: grid;
+  flex: none;
+}
+
+.meniu-avatar svg,
+.tema-segmente svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meniu-jos .tema-segmente {
+  display: flex;
+  margin: 4px 0;
+}
+
+.tema-segmente button {
+  flex: 1;
+  justify-content: center;
+}
+
+.meniu-jos .tema-ciclu {
+  display: none;
 }
 
 .continut {
@@ -1585,6 +1650,15 @@ button.legatura {
   z-index: 2;
 }
 
+/* Pe ferestre joase meniul deschis derulează, ca ieșirea din cont să rămână la îndemână.
+   Restrâns, nu: indiciile pictogramelor ies în afara lui și ar fi tăiate. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .cadru:not([data-meniu='restrans']) .meniu {
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+}
+
 .meniu-cap {
   display: flex;
   align-items: center;
@@ -1645,8 +1719,19 @@ button.legatura {
     opacity: 1;
   }
 
-  .cadru[data-meniu='restrans'] .meniu-utilizator {
+  .cadru[data-meniu='restrans'] .meniu-utilizator,
+  .cadru[data-meniu='restrans'] .tema-segmente {
     display: none;
+  }
+
+  .cadru[data-meniu='restrans'] .tema-ciclu {
+    display: flex;
+  }
+
+  .cadru[data-meniu='restrans'] .meniu-jos {
+    margin-right: 0;
+    margin-left: 0;
+    padding: 0;
   }
 
   .cadru[data-meniu='restrans'] .meniu-cap {
@@ -1786,7 +1871,9 @@ kbd {
   gap: 2px;
   margin: 0 4px;
   padding: 10px 12px;
+  /* O linie discretă, cu o undă de accent; browserele fără color-mix rămân pe linia obișnuită. */
   border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--acc) 35%, var(--line));
   border-radius: 8px;
   background: var(--sheet);
   font-size: 13px;
@@ -2395,7 +2482,7 @@ progress::-moz-progress-bar {
   }
 }
 
-/* --- Istoric: lista filtrată pe server și pagina unui rezultat --- */
+/* --- Rezultate: lista filtrată pe server și pagina unui rezultat --- */
 
 .perioada {
   display: inline-flex;
@@ -2476,13 +2563,13 @@ progress::-moz-progress-bar {
 }
 
 /* Șapte coloane: celule mai strânse, ca datele să încapă întregi. */
-.tabel-istoric th,
-.tabel-istoric td {
+.tabel-rezultate th,
+.tabel-rezultate td {
   padding-inline: 10px;
 }
 
-.tabel-istoric th:first-child,
-.tabel-istoric td:first-child {
+.tabel-rezultate th:first-child,
+.tabel-rezultate td:first-child {
   padding-left: 16px;
 }
 
@@ -2597,11 +2684,11 @@ progress::-moz-progress-bar {
   }
 
   /* Pe ecran îngust tabelul își păstrează coloanele și derulează pe orizontală în panoul lui. */
-  .tabel-istoric {
+  .tabel-rezultate {
     min-width: 820px;
   }
 
-  .panou.intins:has(> .tabel-istoric) {
+  .panou.intins:has(> .tabel-rezultate) {
     overflow-x: auto;
   }
 }
@@ -3105,7 +3192,7 @@ textarea.sablon-export {
 }
 
 /* --------------------------------------------------------------------------
-   Revizia medicului coordonator, adăugată din istoric
+   Revizia medicului coordonator, adăugată din Rezultate
    -------------------------------------------------------------------------- */
 /* Câmpul în care se lipește revizia ține locul textului din fișă, pe toată înălțimea coloanei. */
 .fisa textarea.camp-revizie {
@@ -3125,7 +3212,7 @@ textarea.sablon-export {
 }
 
 /* „Adaugă revizia” pe rândul din listă: la capătul celulei de stare. */
-.tabel-istoric td a.actiune-rand {
+.tabel-rezultate td a.actiune-rand {
   float: right;
   color: var(--acctext);
   font-size: 12px;
@@ -3133,7 +3220,7 @@ textarea.sablon-export {
   text-decoration: none;
 }
 
-.tabel-istoric td a.actiune-rand:hover {
+.tabel-rezultate td a.actiune-rand:hover {
   text-decoration: underline;
 }
 

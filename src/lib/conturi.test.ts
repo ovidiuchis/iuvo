@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Client } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { auth, inchidePoolAuth, utilizatorDinAntete } from './auth';
-import { listeazaConturi, schimbaStareaContului, setariCuDatePornire } from './conturi';
+import { listeazaConturi, schimbaStareaContului, schimbaTema, setariCuDatePornire, TEME } from './conturi';
 import { ContNeaprobat, cuUtilizator, inchidePool, type Utilizator } from './db';
 
 // Conturi inventate, pe domeniul rezervat .invalid; se șterg la final cu rolul proprietar.
@@ -162,6 +162,16 @@ describe('primul acces al unui cont aprobat', () => {
     const uAdmin = await utilizator(admin.antete);
     const laAdmin = await cuUtilizator(uAdmin, (db) => db.query('select 1 from etichete_diferente'));
     expect(laAdmin.rowCount).toBe(0);
+  });
+});
+
+describe('tema', () => {
+  it('se salvează oricare dintre cele trei', async () => {
+    const uA = await utilizator(a.antete);
+    for (const tema of TEME) {
+      await schimbaTema(uA, tema);
+      expect(await setariCuDatePornire(uA)).toEqual({ tema });
+    }
   });
 });
 

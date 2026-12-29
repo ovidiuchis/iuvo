@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { cuUtilizator, type Utilizator } from './db';
-import { adaugaRevizie, marcheazaVerificat, completariRezultat, listeazaIstoric, optiuniIstoric, PAGINA_ISTORIC, pornesteCaLaCaz } from './istoric';
+import { adaugaRevizie, marcheazaVerificat, completariRezultat, listeazaRezultate, optiuniRezultate, PAGINA_REZULTATE, pornesteCaLaCaz } from './lista-rezultate';
 import { salveazaInNomenclator } from './nomenclatoare';
 import { citesteRezultat } from './rezultate';
 import { seteazaSesiunea } from './sesiune-zilei';
@@ -83,41 +83,41 @@ afterAll(() => mediu.curata());
 
 const nume = (r: { randuri: { pacient: string }[] }) => r.randuri.map((x) => x.pacient);
 
-describe('lista din istoric', () => {
+describe('lista de rezultate', () => {
   it('arată rezultatele contului, cele mai recente întâi, fără cele arhivate și fără ale altui cont', async () => {
-    const r = await listeazaIstoric(a);
+    const r = await listeazaRezultate(a);
     expect(r.total).toBe(4);
     expect(nume(r)).toEqual(['Georgescu Ana Inventata', 'Ionescu Dan Inventat', 'Popescu Maria Inventata', 'Popescu Ștefan Inventat']);
     expect(r.randuri[0]).toMatchObject({ stare: 'verificat', are_revizie: true, spital: null, medic: null, an_nastere: null });
     expect(r.randuri[3]).toMatchObject({ are_revizie: false, spital: 'Spital Unu', medic: 'Dr. Inventat', data_examinarii: '2026-01-04', data_interpretarii: '2026-01-05' });
-    expect((await listeazaIstoric(b)).total).toBe(1);
+    expect((await listeazaRezultate(b)).total).toBe(1);
   });
 
   it('caută după bucăți de nume, fără diacritice și fără majuscule, în orice ordine', async () => {
-    expect((await listeazaIstoric(a, { q: 'popescu' })).total).toBe(2);
-    expect(nume(await listeazaIstoric(a, { q: 'stefan POP' }))).toEqual(['Popescu Ștefan Inventat']);
-    expect(nume(await listeazaIstoric(a, { q: 'ștefan' }))).toEqual(['Popescu Ștefan Inventat']);
-    expect((await listeazaIstoric(a, { q: 'nimeni' })).total).toBe(0);
-    expect((await listeazaIstoric(a, { q: 'Altui' })).total).toBe(0);
+    expect((await listeazaRezultate(a, { q: 'popescu' })).total).toBe(2);
+    expect(nume(await listeazaRezultate(a, { q: 'stefan POP' }))).toEqual(['Popescu Ștefan Inventat']);
+    expect(nume(await listeazaRezultate(a, { q: 'ștefan' }))).toEqual(['Popescu Ștefan Inventat']);
+    expect((await listeazaRezultate(a, { q: 'nimeni' })).total).toBe(0);
+    expect((await listeazaRezultate(a, { q: 'Altui' })).total).toBe(0);
   });
 
   it('filtrează pe modalitate, stare, spital, medic, categorie și perioadă, și le combină', async () => {
-    expect((await listeazaIstoric(a, { modalitate: 'CT' })).total).toBe(2);
-    expect(nume(await listeazaIstoric(a, { stare: 'ciorna' }))).toEqual(['Ionescu Dan Inventat']);
-    expect((await listeazaIstoric(a, { spital: spital1 })).total).toBe(2);
-    expect((await listeazaIstoric(a, { medic: medic1 })).total).toBe(2);
-    expect(nume(await listeazaIstoric(a, { categorie }))).toEqual(['Popescu Maria Inventata']);
-    expect(nume(await listeazaIstoric(a, { de_la: '2026-02-10', pana_la: '2026-02-20' }))).toEqual(['Ionescu Dan Inventat', 'Popescu Maria Inventata']);
-    expect(nume(await listeazaIstoric(a, { spital: spital1, modalitate: 'CT', q: 'ion' }))).toEqual(['Ionescu Dan Inventat']);
-    expect((await listeazaIstoric(a, { spital: spital2, modalitate: 'IRM' })).total).toBe(0);
+    expect((await listeazaRezultate(a, { modalitate: 'CT' })).total).toBe(2);
+    expect(nume(await listeazaRezultate(a, { stare: 'ciorna' }))).toEqual(['Ionescu Dan Inventat']);
+    expect((await listeazaRezultate(a, { spital: spital1 })).total).toBe(2);
+    expect((await listeazaRezultate(a, { medic: medic1 })).total).toBe(2);
+    expect(nume(await listeazaRezultate(a, { categorie }))).toEqual(['Popescu Maria Inventata']);
+    expect(nume(await listeazaRezultate(a, { de_la: '2026-02-10', pana_la: '2026-02-20' }))).toEqual(['Ionescu Dan Inventat', 'Popescu Maria Inventata']);
+    expect(nume(await listeazaRezultate(a, { spital: spital1, modalitate: 'CT', q: 'ion' }))).toEqual(['Ionescu Dan Inventat']);
+    expect((await listeazaRezultate(a, { spital: spital2, modalitate: 'IRM' })).total).toBe(0);
   });
 
   it('ignoră valorile de filtru nevalide în loc să dea eroare', async () => {
-    expect((await listeazaIstoric(a, { modalitate: 'PET', stare: 'altceva', spital: 'nu-e-uuid', de_la: '2026-13-45' })).total).toBe(4);
+    expect((await listeazaRezultate(a, { modalitate: 'PET', stare: 'altceva', spital: 'nu-e-uuid', de_la: '2026-13-45' })).total).toBe(4);
   });
 
   it('filtrul pe un spital al altui cont nu găsește nimic', async () => {
-    expect((await listeazaIstoric(b, { spital: spital1 })).total).toBe(0);
+    expect((await listeazaRezultate(b, { spital: spital1 })).total).toBe(0);
   });
 
   it('vine în trepte, cu totalul întreg', async () => {
@@ -128,17 +128,17 @@ describe('lista din istoric', () => {
          select app_uid(), id, 'US', 'US INVENTAT', '2025-06-01', '2025-06-01', 'Text inventat.', 'finalizat', 'import' from p`,
       ),
     );
-    const prima = await listeazaIstoric(a, { modalitate: 'US' });
+    const prima = await listeazaRezultate(a, { modalitate: 'US' });
     expect(prima.total).toBe(55);
-    expect(prima.randuri).toHaveLength(PAGINA_ISTORIC);
-    const aDoua = await listeazaIstoric(a, { modalitate: 'US' }, PAGINA_ISTORIC);
+    expect(prima.randuri).toHaveLength(PAGINA_REZULTATE);
+    const aDoua = await listeazaRezultate(a, { modalitate: 'US' }, PAGINA_REZULTATE);
     expect(aDoua.randuri).toHaveLength(5);
     expect(new Set([...prima.randuri, ...aDoua.randuri].map((r) => r.id)).size).toBe(55);
   });
 
   it('opțiunile de filtru sunt doar ale contului', async () => {
-    expect(await optiuniIstoric(a)).toMatchObject({ spitale: [{ nume: 'Spital Doi' }, { nume: 'Spital Unu' }], medici: [{ nume: 'Dr. Inventat' }], categorii: [{ nume: 'Categorie test' }] });
-    expect(await optiuniIstoric(b)).toEqual({ spitale: [], medici: [], categorii: [] });
+    expect(await optiuniRezultate(a)).toMatchObject({ spitale: [{ nume: 'Spital Doi' }, { nume: 'Spital Unu' }], medici: [{ nume: 'Dr. Inventat' }], categorii: [{ nume: 'Categorie test' }] });
+    expect(await optiuniRezultate(b)).toEqual({ spitale: [], medici: [], categorii: [] });
   });
 });
 
@@ -192,16 +192,16 @@ describe('„Fă ca la cazul acesta”', () => {
   });
 });
 
-describe('revizia medicului coordonator, adăugată din istoric', () => {
+describe('revizia medicului coordonator, adăugată din Rezultate', () => {
   let id: string;
-  const numeDin = async (revizie: string) => (await listeazaIstoric(a, { q: 'De Revizuit', revizie })).randuri.map((r) => r.pacient);
+  const numeDin = async (revizie: string) => (await listeazaRezultate(a, { q: 'De Revizuit', revizie })).randuri.map((r) => r.pacient);
 
   it('filtrul „fără revizie” arată rezultatele încheiate care nu au una, nu și ciornele', async () => {
     id = await adauga(a, { pacient: 'Pacient De Revizuit Inventat', interpretat: '2026-03-20' });
     await adauga(a, { pacient: 'Ciorna De Revizuit Inventata', stare: 'ciorna' });
     expect(await numeDin('fara')).toEqual(['Pacient De Revizuit Inventat']);
     expect(await numeDin('cu')).toEqual([]);
-    expect((await listeazaIstoric(a, { revizie: 'cu' })).randuri.map((r) => r.id)).toEqual([cuRevizie]);
+    expect((await listeazaRezultate(a, { revizie: 'cu' })).randuri.map((r) => r.id)).toEqual([cuRevizie]);
   });
 
   it('se salvează cu diferențele ei, fără titlul lipit, iar textul final rămâne neschimbat', async () => {
@@ -242,7 +242,7 @@ describe('revizia medicului coordonator, adăugată din istoric', () => {
 describe('„Marchează verificat”, fără revizie', () => {
   it('trece rezultatul în verificat fără revizie și fără să atingă textul; filtrul „fără revizie” nu-l mai arată', async () => {
     const id = await adauga(a, { pacient: 'Pacient Acceptat Inventat', interpretat: '2026-03-21' });
-    const fara = async () => (await listeazaIstoric(a, { q: 'Acceptat', revizie: 'fara' })).randuri.length;
+    const fara = async () => (await listeazaRezultate(a, { q: 'Acceptat', revizie: 'fara' })).randuri.length;
     expect(await fara()).toBe(1);
     await expect(marcheazaVerificat(b, id)).rejects.toThrow(/nu mai există/);
     await expect(marcheazaVerificat(a, 'nu-e-uuid')).rejects.toThrow(/nu mai există/);
@@ -253,7 +253,7 @@ describe('„Marchează verificat”, fără revizie', () => {
     expect(dupa).toMatchObject({ stare: 'verificat', text_final: inainte.text_final });
     expect((await completariRezultat(a, id))!.revizii).toEqual([]);
     expect(await fara()).toBe(0);
-    expect((await listeazaIstoric(a, { q: 'Acceptat', revizie: 'cu' })).randuri).toEqual([]);
+    expect((await listeazaRezultate(a, { q: 'Acceptat', revizie: 'cu' })).randuri).toEqual([]);
     const jurnal = await cuUtilizator(a, (db) => db.query(`select detalii from audit_log where actiune = 'rezultat.verificat' and tinta = $1`, [`rezultate:${id}`]));
     expect(jurnal.rows).toEqual([{ detalii: null }]);
     // O revizie venită mai târziu se poate adăuga în continuare.

@@ -20,7 +20,7 @@ describe('ajutorul contextual', () => {
   });
 
   it('pagina unui rezultat, ciorna și editorul de șablon au alt ajutor decât listele lor', () => {
-    for (const lista of ['/redactare', '/istoric', '/sabloane']) {
+    for (const lista of ['/redactare', '/rezultate', '/sabloane']) {
       expect(ajutorPentru(`${lista}/ceva`)!.pagina).not.toBe(ajutorPentru(lista)!.pagina);
     }
     expect(ajutorPentru('/sabloane/nou')!.pagina).toBe(ajutorPentru('/sabloane/ceva')!.pagina);

@@ -3,31 +3,31 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { cautaInIstoric } from '@/app/(app)/istoric/actiuni';
+import { cautaInRezultate } from '@/app/(app)/rezultate/actiuni';
 import { dataRo, MODALITATI, NUME_STARE } from '@/lib/domeniu';
-import type { FiltreIstoric, Optiune, RandIstoric } from '@/lib/istoric';
+import type { FiltreRezultate, Optiune, RandRezultat } from '@/lib/lista-rezultate';
 import { Segmente } from './Segmente';
 import { useTastaCautare } from './tasta-cautare';
 
-type Filtre = Required<FiltreIstoric>;
-type Pagina = { randuri: RandIstoric[]; total: number };
+type Filtre = Required<FiltreRezultate>;
+type Pagina = { randuri: RandRezultat[]; total: number };
 
 const FARA_FILTRE: Filtre = { q: '', de_la: '', pana_la: '', modalitate: '', spital: '', medic: '', stare: '', categorie: '', revizie: '' };
 
 /** Textul căutării se ține în filă, nu în adresă; se șterge la ieșirea din cont (ButonIesire). */
-const CHEIE_CAUTARE = 'iuvo:cautare-istoric';
+const CHEIE_CAUTARE = 'iuvo:cautare-rezultate';
 
 /** Unde duce un rând: ciorna se redeschide în redactare, restul se citesc în pagina rezultatului. */
 /** În listă anul are două cifre, ca data să încapă întreagă; întreagă apare la trecerea cu mouse-ul și în pagina rezultatului. */
 const dataScurta = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(2, 4)}`;
 
-const adresa = (r: RandIstoric) => (r.stare === 'ciorna' ? `/redactare/${r.id}` : `/istoric/${r.id}`);
+const adresa = (r: RandRezultat) => (r.stare === 'ciorna' ? `/redactare/${r.id}` : `/rezultate/${r.id}`);
 
 /**
- * Istoricul contului. Filtrele se aplică pe loc, dar căutarea o face serverul (pot fi mii de rezultate):
+ * Rezultatele contului. Filtrele se aplică pe loc, dar căutarea o face serverul (pot fi mii de rezultate):
  * la tastare se așteaptă o clipă, iar rândurile vin în trepte, pe măsură ce cobori în listă.
  */
-export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; prima: Pagina; optiuni: { spitale: Optiune[]; medici: Optiune[]; categorii: Optiune[] } }) {
+export function ListaRezultate({ initial, prima, optiuni }: { initial: Filtre; prima: Pagina; optiuni: { spitale: Optiune[]; medici: Optiune[]; categorii: Optiune[] } }) {
   const [f, setF] = useState(initial);
   const [pagina, setPagina] = useState(prima);
   const [inLucru, setInLucru] = useState(false);
@@ -62,7 +62,7 @@ export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; pri
     setInLucru(true);
     const ceas = setTimeout(
       async () => {
-        const noua = await cautaInIstoric(f);
+        const noua = await cautaInRezultate(f);
         if (numar !== cerere.current) return;
         setPagina(noua);
         setInLucru(false);
@@ -86,7 +86,7 @@ export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; pri
     if (inLucru || !maiSunt) return;
     const numar = ++cerere.current;
     setInLucru(true);
-    const urmatoarea = await cautaInIstoric(f, pagina.randuri.length);
+    const urmatoarea = await cautaInRezultate(f, pagina.randuri.length);
     if (numar !== cerere.current) return;
     setPagina((p) => ({ total: urmatoarea.total, randuri: [...p.randuri, ...urmatoarea.randuri.filter((r) => !p.randuri.some((x) => x.id === r.id))] }));
     setInLucru(false);
@@ -131,7 +131,7 @@ export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; pri
 
   return (
     <>
-      <div className="filtre" role="search" aria-label="Filtrează istoricul">
+      <div className="filtre" role="search" aria-label="Filtrează rezultatele">
         <input
           ref={cautare}
           type="search"
@@ -208,7 +208,7 @@ export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; pri
         </p>
       ) : (
         <section className={`panou intins des${inLucru ? ' in-lucru' : ''}`} aria-label="Rezultate">
-          <table className="tabel-fix tabel-istoric">
+          <table className="tabel-fix tabel-rezultate">
             <colgroup>
               <col style={{ width: '23%' }} />
               <col />
@@ -251,7 +251,7 @@ export function ListaIstoric({ initial, prima, optiuni }: { initial: Filtre; pri
                       <span className="secundar"> · revizie</span>
                     ) : (
                       r.stare === 'finalizat' && (
-                        <Link href={`/istoric/${r.id}?revizie=1`} className="actiune-rand">
+                        <Link href={`/rezultate/${r.id}?revizie=1`} className="actiune-rand">
                           Adaugă revizia
                         </Link>
                       )
